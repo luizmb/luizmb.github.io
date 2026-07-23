@@ -64,13 +64,53 @@ let curryingArticle = Article(
         can store them, hand them to something else, or call them again, because trapping an \
         argument in a closure captures it — it doesn't mutate anything shared.
         """),
+        .heading(level: .section, text: "Curry anything"),
+        .paragraph("""
+        Every curried function so far — `curriedAdd`, `filter(by:)` — was written by hand: a \
+        function returning a closure returning a closure. That nesting is entirely mechanical, so \
+        it's worth writing once, generically, instead of by hand every time. This is FP's actual \
+        `curry`:
+        """),
+        .code(language: .swift, source: """
+        public func curry<A: Sendable, B, C>(
+            _ function: @escaping @Sendable (A, B) -> C
+        ) -> @Sendable (A) -> @Sendable (B) -> C {
+            { (a: A) -> @Sendable (B) -> C in
+                { (b: B) -> C in
+                    function(a, b)
+                }
+            }
+        }
+        """),
+        .paragraph("""
+        `curry` takes any two-argument function and returns its curried form, generic over \
+        whatever `A`, `B`, and `C` happen to be — the exact transformation from the first section, \
+        done once instead of by hand each time. The `A: Sendable` constraint (and the `@Sendable` \
+        on both closures) exist because `a` gets captured inside the inner closure: for that inner \
+        closure to safely cross a concurrency boundary, whatever it closed over has to be safe to \
+        send across one too. FP actually ships two overloads — this `Sendable` one, picked \
+        automatically wherever a `@Sendable` closure is expected, and a plain version without the \
+        constraint for contexts that don't need it.
+        """),
+        .code(language: .swift, source: """
+        let curriedAdd2 = curry(add)      // (Int) -> (Int) -> Int — same as curriedAdd, for free
+        curriedAdd2(2)(3)                 // 5
+
+        let curriedContains = curry { (text: String, needle: String) in text.contains(needle) }
+        let inGreeting = curriedContains("Hello, functional world")
+        inGreeting("functional")          // true
+        """),
+        .paragraph("""
+        FP's `partialApply` is built directly on top: `partialApply(function, value)` is just \
+        `curry(function)(value)` — fixing the first argument and handing back the remaining \
+        curried function in one call, instead of writing `curry(f)(a)` yourself.
+        """),
         .heading(level: .subsection, text: "Where this shows up in FP"),
         .paragraph("""
         Swift dropped its built-in curried function syntax years ago, but the pattern is still \
-        foundational — it's how partial application, point-free composition, and dependency \
-        injection via `Reader` all work under the hood. FP's `curry` and `partialApply` helpers \
-        convert an ordinary multi-argument function into this nested single-argument form without \
-        you writing the nesting by hand.
+        foundational — point-free composition and dependency injection via `Reader` both lean on \
+        exactly this shape: a function that takes its dependencies one at a time, deferring the \
+        real work until the last one arrives.
         """),
     ]
 )
