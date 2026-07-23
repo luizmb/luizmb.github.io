@@ -24,9 +24,9 @@ let identityFunctionArticle = Article(
         """),
         .paragraph("""
         There's no branch, no computation, nothing to get wrong. `identity` is as simple as a \
-        function can be. That simplicity is exactly why it's useful — it gives you a function \
-        value that is guaranteed to have zero effect, which turns out to matter whenever some API \
-        expects a function and you don't actually want one to run.
+        function can be. Its day-to-day uses — plugging a do-nothing transform into `compactMap`, \
+        `flatMap`, and friends — already came up alongside `absurd` and `ignore` earlier in the \
+        series. This article is about something else: what `identity` means to composition itself.
         """),
         .heading(level: .section, text: "The neutral element for composition"),
         .paragraph("""
