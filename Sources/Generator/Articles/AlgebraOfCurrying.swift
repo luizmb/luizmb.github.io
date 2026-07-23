@@ -1,3 +1,4 @@
+import CoreFP
 import GeneratorCore
 
 let algebraOfCurryingArticle = Article(
@@ -42,8 +43,9 @@ let algebraOfCurryingArticle = Article(
         .heading(level: .section, text: "The uncurried count"),
         .paragraph("""
         Put those two rules together. `(A, B) -> C` is a function whose domain is the tuple \
-        `(A, B)`, so its size is `C` raised to the size of that domain: `C ^ (A * B)`.
+        `(A, B)`, so its size is `C` raised to the size of that domain:
         """),
+        .equation(msup(mi("C"), mrow(mconcat([mi("A"), mo("×"), mi("B")])))),
         .code(language: .swift, source: """
         // (Bool, Bool) -> Bool: domain size is 2 * 2 = 4, so there are 2^4 = 16 implementations —
         // every two-input boolean operator that exists (AND, OR, XOR, NAND, NOR, XNOR, both
@@ -57,8 +59,12 @@ let algebraOfCurryingArticle = Article(
         .paragraph("""
         Now count `A -> (B -> C)` the same way, from the inside out. `(B -> C)` is itself a \
         function type, so it has size `C ^ B`. `A -> (B -> C)` is then a function from `A` into \
-        something of size `C ^ B`, so its size is `(C ^ B) ^ A`.
+        something of size `C ^ B`, so its size is:
         """),
+        .equation(msup(
+            mrow(mconcat([mo("("), msup(mi("C"), mi("B")), mo(")")])),
+            mi("A")
+        )),
         .code(language: .swift, source: """
         // (Bool) -> Bool has size 2^2 = 4 (see the very first example above), so
         // (Bool) -> (Bool) -> Bool has size 4^2 = 16 — the same 16.
@@ -66,13 +72,29 @@ let algebraOfCurryingArticle = Article(
         """),
         .heading(level: .section, text: "Why they're always equal"),
         .paragraph("""
-        `(C ^ B) ^ A` and `C ^ (A * B)` aren't just equal for `Bool` — they're equal for any `A`, \
-        `B`, `C`, by the same exponent rule you learned before functions were involved: raising a \
-        power to a power multiplies the exponents, `(x ^ y) ^ z == x ^ (y * z)`. So \
-        `(C ^ B) ^ A == C ^ (B * A) == C ^ (A * B)`, since multiplication doesn't care about order \
-        either. Same count, every time — which means currying isn't losing or adding any \
-        information. It's a relabeling: the exact same set of possible functions, just packaged as \
-        nested single-argument closures instead of one multi-argument one.
+        The two counts aren't just equal for `Bool` — they're equal for any `A`, `B`, `C`, by the \
+        same exponent rule you learned before functions were involved: raising a power to a power \
+        multiplies the exponents.
+        """),
+        .equation(mrow(mconcat([
+            msup(mrow(mconcat([mo("("), msup(mi("x"), mi("y")), mo(")")])), mi("z")),
+            mo("="),
+            msup(mi("x"), mrow(mconcat([mi("y"), mo("×"), mi("z")]))),
+        ]))),
+        .paragraph("""
+        Applied to the curried count, with multiplication not caring about argument order either:
+        """),
+        .equation(mrow(mconcat([
+            msup(mrow(mconcat([mo("("), msup(mi("C"), mi("B")), mo(")")])), mi("A")),
+            mo("="),
+            msup(mi("C"), mrow(mconcat([mi("B"), mo("×"), mi("A")]))),
+            mo("="),
+            msup(mi("C"), mrow(mconcat([mi("A"), mo("×"), mi("B")]))),
+        ]))),
+        .paragraph("""
+        Same count, every time — which means currying isn't losing or adding any information. \
+        It's a relabeling: the exact same set of possible functions, just packaged as nested \
+        single-argument closures instead of one multi-argument one.
         """),
         .paragraph("""
         That's the algebra behind the claim that currying doesn't change what's computable, only \

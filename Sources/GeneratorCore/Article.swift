@@ -18,6 +18,7 @@ public enum ContentBlock: Sendable {
     case image(url: String, altText: String)
     case video(url: String, caption: String?)
     case code(language: CodeLanguage, source: String)
+    case equation(HTML)
 }
 
 public struct Article: Sendable {

@@ -16,6 +16,8 @@ func renderBlock(_ block: ContentBlock) -> HTML {
         renderVideo(url: url, caption: caption)
     case .code(let language, let source):
         pre(code(highlightedCode(language: language, source: source), language: languageSlug(language)))
+    case .equation(let content):
+        displayEquation(content)
     }
 }
 

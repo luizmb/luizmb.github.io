@@ -23,7 +23,13 @@ let package = Package(
             ],
             resources: [.copy("Resources/Fonts")]
         ),
-        .executableTarget(name: "Generator", dependencies: ["GeneratorCore"]),
+        .executableTarget(
+            name: "Generator",
+            dependencies: [
+                "GeneratorCore",
+                .product(name: "CoreFP", package: "FP"),
+            ]
+        ),
         .testTarget(
             name: "GeneratorCoreTests",
             dependencies: [

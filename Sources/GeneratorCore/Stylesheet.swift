@@ -131,6 +131,19 @@ img, video {
   border-radius: 0.5rem;
 }
 
+.equation {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1rem;
+  background: var(--code-bg);
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.equation math {
+  font-size: 1.25rem;
+}
+
 figure {
   margin: 2rem 0;
 }
