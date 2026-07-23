@@ -68,8 +68,7 @@ let curryingArticle = Article(
         .paragraph("""
         Every curried function so far — `curriedAdd`, `filter(by:)` — was written by hand: a \
         function returning a closure returning a closure. That nesting is entirely mechanical, so \
-        it's worth writing once, generically, instead of by hand every time. This is FP's actual \
-        `curry`:
+        it's worth writing once, generically, instead of by hand every time:
         """),
         .code(language: .swift, source: """
         func curry<A: Sendable, B, C>(
@@ -88,9 +87,9 @@ let curryingArticle = Article(
         done once instead of by hand each time. The `A: Sendable` constraint (and the `@Sendable` \
         on both closures) exist because `a` gets captured inside the inner closure: for that inner \
         closure to safely cross a concurrency boundary, whatever it closed over has to be safe to \
-        send across one too. FP actually ships two overloads — this `Sendable` one, picked \
-        automatically wherever a `@Sendable` closure is expected, and a plain version without the \
-        constraint for contexts that don't need it.
+        send across one too. In practice you'd want two overloads of this: this `Sendable` one, \
+        picked automatically wherever a `@Sendable` closure is expected, and a plain version without \
+        the constraint for contexts that don't need it.
         """),
         .code(language: .swift, source: """
         let curriedAdd2 = curry(add)      // (Int) -> (Int) -> Int — same as curriedAdd, for free
@@ -101,7 +100,7 @@ let curryingArticle = Article(
         inGreeting("functional")          // true
         """),
         .paragraph("""
-        FP's `partialApply` is built directly on top: `partialApply(function, value)` is just \
+        A `partialApply` helper falls straight out of this: `partialApply(function, value)` is just \
         `curry(function)(value)` — fixing the first argument and handing back the remaining \
         curried function in one call, instead of writing `curry(f)(a)` yourself.
         """),
@@ -119,8 +118,8 @@ let curryingArticle = Article(
         """),
         .paragraph("""
         `tenMinus` fixes `a`, because that's the only thing currying knows how to fix. To fix `b` \
-        instead you need to swap which argument comes first — that's what FP's `flip` family does, \
-        and it comes in a version for plain functions and one for already-curried ones. Here's the \
+        instead you need to swap which argument comes first — that's what a `flip` family of \
+        helpers does, in a version for plain functions and one for already-curried ones. Here's the \
         plain version, `flipU` (uncurried in, uncurried out):
         """),
         .code(language: .swift, source: """
@@ -162,12 +161,12 @@ let curryingArticle = Article(
         after. Flipping and currying commute — it doesn't matter which order you apply them in, \
         only that both arguments end up trapped in the order you actually need.
         """),
-        .heading(level: .subsection, text: "Where this shows up in FP"),
+        .heading(level: .subsection, text: "Why it matters"),
         .paragraph("""
         Swift dropped its built-in curried function syntax years ago, but the pattern is still \
-        foundational — point-free composition and dependency injection via `Reader` both lean on \
-        exactly this shape: a function that takes its dependencies one at a time, deferring the \
-        real work until the last one arrives.
+        foundational — point-free composition and dependency injection both lean on exactly this \
+        shape: a function that takes its dependencies one at a time, deferring the real work until \
+        the last one arrives.
         """),
     ]
 )
