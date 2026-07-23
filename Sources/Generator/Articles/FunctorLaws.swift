@@ -46,9 +46,9 @@ let functorLawsArticle = Article(
         """),
         .paragraph("""
         Two separate traversals of the array, and a single traversal that applies both \
-        functions per element, land on the identical output. That's the whole law: \
-        `map(f) . map(g) == map(f . g)` — using `.` here as plain function composition, `g` \
-        after `f`.
+        functions per element, land on the identical output. That's the whole law: mapping \
+        with `f` then mapping with `g` is the same as mapping once with `f then g` — the \
+        same left-to-right composition the earlier articles built with `compose`.
         """),
         .heading(level: .section, text: "Why this is more than trivia"),
         .paragraph("""
@@ -89,9 +89,9 @@ let functorLawsArticle = Article(
         behind the scenes. `map` is just that guarantee wearing a different shape: transform \
         the values, leave everything else alone. The laws aren't a separate property bolted on \
         top — they're what referential transparency looks like once you have a container to \
-        move values through instead of a single value. That's the thread running under all \
-        sixteen of these articles: fix what a function is allowed to do, and what you can \
-        safely assume about it stops being a guess.
+        move values through instead of a single value. That's the thread running under this \
+        whole series: fix what a function is allowed to do, and what you can safely assume \
+        about it stops being a guess.
         """),
     ]
 )

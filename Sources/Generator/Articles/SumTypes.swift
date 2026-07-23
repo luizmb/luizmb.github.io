@@ -46,9 +46,9 @@ let sumTypesArticle = Article(
         `Answer` is the sum of those two numbers:
         """),
         .equation(mrow(mconcat([
-            mi("size"), mo("("), mi("Answer"), mo(")"),
+            mo("|"), mi("Answer"), mo("|"),
             mo("="),
-            mi("size"), mo("("), mi("Bool"), mo(")"),
+            mo("|"), mi("Bool"), mo("|"),
             mo("+"),
             mn("1"),
             mo("="),
@@ -84,9 +84,9 @@ let sumTypesArticle = Article(
         Substitute `Bool` for `Wrapped` and the count is identical to `Answer`:
         """),
         .equation(mrow(mconcat([
-            mi("size"), mo("("), mi("OptionalBool"), mo(")"),
+            mo("|"), mi("Bool?"), mo("|"),
             mo("="),
-            mi("size"), mo("("), mi("Bool"), mo(")"),
+            mo("|"), mi("Bool"), mo("|"),
             mo("+"),
             mn("1"),
             mo("="),

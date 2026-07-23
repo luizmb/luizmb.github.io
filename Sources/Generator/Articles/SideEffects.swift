@@ -1,7 +1,7 @@
 import GeneratorCore
 
 let sideEffectsArticle = Article(
-    title: "Side Effects: the Hidden Output Problem",
+    title: "Side Effects: The Hidden Output Problem",
     slug: "side-effects",
     emphasis: .text,
     draft: true,

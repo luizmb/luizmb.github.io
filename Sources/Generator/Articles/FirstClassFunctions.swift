@@ -94,7 +94,8 @@ let firstClassFunctionsArticle = Article(
         `applyTwice` still has no idea where `addFive` came from — a top-level declaration, a \
         function that built it on the fly, it makes no difference. That's what it means for \
         functions to be first-class: a parameter or a return type that happens to be a function is \
-        exactly as unremarkable as one that happens to be an `Int`, and `map` — next — is built \
+        exactly as unremarkable as one that happens to be an `Int`. Everything ahead in this \
+        series — currying's returned closures, composition's wiring, `map` itself — is built \
         entirely on that fact.
         """),
     ]

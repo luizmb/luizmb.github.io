@@ -100,8 +100,8 @@ let referentialTransparencyArticle = Article(
         seeded random number generator standing in the way, because the value is the whole \
         story. And it's what makes composition safe: feeding one function's output into another \
         only behaves predictably if neither side is quietly depending on, or quietly changing, \
-        anything beyond its arguments. That's the next topic in this arc — how referentially \
-        transparent functions actually combine.
+        anything beyond its arguments. Everything from here on — currying, composition, and \
+        eventually `map` — is built on that guarantee.
         """),
     ]
 )

@@ -46,7 +46,11 @@ let productTypesArticle = Article(
         — or a two-field struct with fields of those types — has one value for every pairing of an \
         `A` value with a `B` value:
         """),
-        .equation(mrow(mconcat([mi("A"), mo("×"), mi("B")]))),
+        .equation(mrow(mconcat([
+            mo("|"), mo("("), mi("A"), mo(","), mi("B"), mo(")"), mo("|"),
+            mo("="),
+            mo("|"), mi("A"), mo("|"), mo("×"), mo("|"), mi("B"), mo("|"),
+        ]))),
         .paragraph("""
         That's why these are called product types: the size of the pair is the product of the \
         sizes of its parts. Some type combinations get their size by adding — a pair gets its size \

@@ -85,8 +85,8 @@ let mapArticle = Article(
         Two passes over the array or one — the output is the same array of strings, element \
         for element. Mapping with `f` and then mapping with `g` is the same as mapping once \
         with `g` composed after `f`. `map` doesn't just transform contents; it does so in a way \
-        that respects composition, which is what makes chains of `map` calls safe to merge, \
-        reorder for performance, or reason about one function at a time.
+        that respects composition, which is what makes chains of `map` calls safe to merge into \
+        a single pass, or to reason about one function at a time.
         """),
         .heading(level: .section, text: "The general shape: Functor"),
         .paragraph("""

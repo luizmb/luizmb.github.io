@@ -69,11 +69,11 @@ let pointFreeStyleArticle = Article(
         """),
         .heading(level: .subsection, text: "Where it stops helping"),
         .paragraph("""
-        This scales badly past a handful of steps. `compose(f, g, h, i, j)` with unfamiliar names \
-        forces you to hold every intermediate type in your head with no variable to anchor to — at \
-        that point, naming the argument and writing the pipeline step by step is the more readable \
-        choice. Point-free is a tool for short, well-named pipelines, not a rule to apply \
-        everywhere.
+        This scales badly past a handful of steps. A five-deep chain of composed functions with \
+        unfamiliar names forces you to hold every intermediate type in your head with no variable \
+        to anchor to — at that point, naming the argument and writing the pipeline step by step is \
+        the more readable choice. Point-free is a tool for short, well-named pipelines, not a rule \
+        to apply everywhere.
         """),
     ]
 )

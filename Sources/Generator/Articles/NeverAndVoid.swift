@@ -9,8 +9,8 @@ let neverAndVoidArticle = Article(
     blocks: [
         .heading(level: .section, text: "Void multiplies like one"),
         .paragraph("""
-        `Counting Types` established two boundary cases: `Void` has exactly one possible \
-        value, `()`, and `Never` has none. `Product Types` gave multiplication a meaning — \
+        Counting Types established two boundary cases: `Void` has exactly one possible \
+        value, `()`, and `Never` has none. Product Types gave multiplication a meaning — \
         `(A, B)` has as many values as `A` times `B`. Put those two facts together and \
         `Void` starts to look suspiciously like the number 1: multiplying by it should \
         change nothing.
@@ -80,8 +80,8 @@ let neverAndVoidArticle = Article(
         .paragraph("""
         That's the whole pattern. `Void` is the multiplicative identity: pairing any type \
         with it, `(A, Void)`, leaves the count unchanged — `A * 1 = A`. `Never` is the \
-        additive identity: adding a `Never`-carrying case to a sum, `Either<A, Never>`, \
-        leaves the count unchanged too — `A + 0 = A`.
+        additive identity: adding a `Never`-carrying case to any enum, the way `Sourced` \
+        did above, leaves the count unchanged too — `A + 0 = A`.
         """),
         .paragraph("""
         `Never` also has a second life, as a multiplicative zero. A product with an actual \
