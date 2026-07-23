@@ -96,9 +96,28 @@ let algebraOfCurryingArticle = Article(
         It's a relabeling: the exact same set of possible functions, just packaged as nested \
         single-argument closures instead of one multi-argument one.
         """),
+        .heading(level: .section, text: "Flipping is free"),
+        .paragraph("""
+        The same arithmetic settles one more question from the currying article: why does `flip` \
+        never cost or lose anything? Because `(A, B) -> C` and `(B, A) -> C` have identical \
+        sizes — multiplication doesn't care about order:
+        """),
+        .equation(mrow(mconcat([
+            msup(mi("C"), mrow(mconcat([mi("A"), mo("×"), mi("B")]))),
+            mo("="),
+            msup(mi("C"), mrow(mconcat([mi("B"), mo("×"), mi("A")]))),
+        ]))),
+        .paragraph("""
+        Same count means the two types carry exactly the same information, so swapping argument \
+        order is another relabeling — a perfect back-and-forth pairing between the two function \
+        types, with `flip` as the function that walks it in either direction. Nothing is gained, \
+        nothing is lost, nothing needs recomputing. That's why flipping and currying compose so \
+        freely: both are moves that rearrange the same set of functions without ever changing \
+        its size.
+        """),
         .paragraph("""
         That's the algebra behind the claim that currying doesn't change what's computable, only \
-        how it's shaped.
+        how it's shaped — and that flipping doesn't either.
         """),
     ]
 )

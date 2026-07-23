@@ -15,12 +15,18 @@ let allArticles = [
     sumTypesArticle,
     neverAndVoidArticle,
     algebraOfCurryingArticle,
+    lazyValuesArticle,
     functionCompositionArticle,
     compositionIsAssociativeArticle,
     pointFreeStyleArticle,
     identityFunctionArticle,
-    mapArticle,
+    mapOptionalArticle,
+    mapArrayArticle,
+    mapResultArticle,
+    mapPublisherArticle,
+    theShapeOfMapArticle,
     functorLawsArticle,
+    whatMapMustNotDoArticle,
 ]
 let articles = publishableArticles(allArticles, includeDrafts: includeDrafts)
 

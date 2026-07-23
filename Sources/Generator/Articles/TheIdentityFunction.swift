@@ -88,8 +88,9 @@ let identityFunctionArticle = Article(
         That property has a name — a neutral element — and it isn't specific to numbers. Any time \
         an operation has a value that leaves everything else alone when combined with it, that \
         value is playing the same role `0` plays for `+` and `1` plays for `*`. `identity` plays \
-        it for composition. Keep that in mind — it's the exact fact the final article in this \
-        series, on the laws well-behaved transformations have to obey, is going to lean on.
+        it for composition. Keep that in mind — it's the exact fact the laws waiting near the end \
+        of this series, the ones every well-behaved transformation has to obey, are going to lean \
+        on.
         """),
     ]
 )

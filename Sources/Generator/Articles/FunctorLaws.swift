@@ -6,11 +6,20 @@ let functorLawsArticle = Article(
     emphasis: .text,
     draft: true,
     blocks: [
+        .heading(level: .section, text: "The name, finally"),
+        .paragraph("""
+        The last five articles built up a pattern and deliberately left it nameless: `Optional`, \
+        `Array`, `Result`, and `Publisher` each carry a `map` that transforms the values inside \
+        and preserves the container's shape. The pattern is called a Functor. You've been using \
+        functors since your first week of Swift — every `.map` on an optional or an array was \
+        one — and the reason you could lean on them without ever being burned is not the method \
+        name. It's two laws.
+        """),
         .heading(level: .section, text: "Two rules, not one convention"),
         .paragraph("""
-        Every `map` you've used so far — on arrays, on `Optional` — follows two rules, whether or \
-        not anyone ever pointed them out. They're called the functor laws, and they're not \
-        aspirational guidelines. Any `map` that breaks them is a `map` in name only, and code \
+        What earns a type the Functor name isn't having a method called `map` — it's that the \
+        method obeys the two functor laws, whether or not anyone ever points them out. They're \
+        not aspirational guidelines. Any `map` that breaks them is a `map` in name only, and code \
         written against it will eventually misbehave in ways no type signature warns you about.
         """),
         .heading(level: .section, text: "Law 1: mapping with identity changes nothing"),
