@@ -8,8 +8,11 @@ let curryingArticle = Article(
         .heading(level: .section, text: "What currying does"),
         .paragraph("""
         Currying transforms a function that takes multiple arguments into a chain of \
-        functions that each take a single argument. A function of type `(A, B) -> C` becomes \
-        `A -> (B -> C)`: instead of calling `f(a, b)`, you call `f(a)(b)`.
+        functions that each take a single argument. Take a function of type \
+        `(Int, String) -> Bool`: currying turns it into `(Int) -> (String) -> Bool`. Instead of \
+        calling `f(1, "text")`, you call `f(1)("text")` — `let bool = f(1, "text")` becomes \
+        `let bool = f(1)("text")`. Once that shape is familiar, we can talk about it in general: \
+        any `(A, B) -> C` becomes `A -> (B -> C)`.
         """),
         .code(language: .swift, source: """
         func add(_ a: Int, _ b: Int) -> Int { a + b }
