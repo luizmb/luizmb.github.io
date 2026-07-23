@@ -30,6 +30,8 @@ public let siteStylesheet = """
   --muted: #6b7280;
   --code-bg: #f4f4f5;
   --code-border: #e4e4e7;
+  --inline-code-bg: #fbeae8;
+  --inline-code-fg: #b5433d;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
@@ -40,6 +42,8 @@ public let siteStylesheet = """
     --muted: #9ca3af;
     --code-bg: #1e2126;
     --code-border: #2c2f36;
+    --inline-code-bg: #292927;
+    --inline-code-fg: #da615c;
   }
 }
 
@@ -47,11 +51,18 @@ public let siteStylesheet = """
   box-sizing: border-box;
 }
 
+/*
+ * Avenir is referenced by name only, deliberately not embedded: it's a Linotype/Heidelberger
+ * trademark bundled with macOS under Apple's system-font license, which doesn't grant
+ * redistribution rights. Visitors on Apple platforms (the expected majority for Swift/FP
+ * content) get the real thing for free since it's already on their device; everyone else
+ * falls through to the system sans stack.
+ */
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Avenir, "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
 }
 
@@ -138,8 +149,8 @@ code {
 }
 
 p code {
-  background: var(--code-bg);
-  border: 1px solid var(--code-border);
+  background: var(--inline-code-bg);
+  color: var(--inline-code-fg);
   border-radius: 0.25rem;
   padding: 0.1em 0.35em;
 }
