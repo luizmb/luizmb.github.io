@@ -1,0 +1,22 @@
+import Foundation
+
+public enum GeneratorError: Error, Sendable, Equatable {
+    case directoryCreationFailed(path: String, reason: String)
+    case fileWriteFailed(path: String, reason: String)
+}
+
+public struct World: Sendable {
+    public var currentDate: @Sendable () -> Date
+    public var createDirectory: @Sendable (String) -> Result<Void, GeneratorError>
+    public var writeFile: @Sendable (String, String) -> Result<Void, GeneratorError>
+
+    public init(
+        currentDate: @escaping @Sendable () -> Date,
+        createDirectory: @escaping @Sendable (String) -> Result<Void, GeneratorError>,
+        writeFile: @escaping @Sendable (String, String) -> Result<Void, GeneratorError>
+    ) {
+        self.currentDate = currentDate
+        self.createDirectory = createDirectory
+        self.writeFile = writeFile
+    }
+}

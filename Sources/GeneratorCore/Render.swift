@@ -1,0 +1,52 @@
+import CoreFP
+import CoreFPOperators
+import DataStructure
+import DataStructureOperators
+import Foundation
+
+func renderBlock(_ block: ContentBlock) -> HTML {
+    switch block {
+    case .paragraph(let text):
+        p(.text(text))
+    case .image(let url, let altText):
+        img(src: url, alt: altText)
+    case .video(let url, let caption):
+        renderVideo(url: url, caption: caption)
+    case .code(let language, let source):
+        pre(code(.text(source), language: languageSlug(language)))
+    }
+}
+
+func renderVideo(url: String, caption: String?) -> HTML {
+    figure(mconcat([
+        video(src: url),
+        caption.map { figcaption(.text($0)) } ?? .identity,
+    ]))
+}
+
+func languageSlug(_ language: CodeLanguage) -> String {
+    switch language {
+    case .swift: "swift"
+    }
+}
+
+func renderFooter(generatedOn date: Date) -> HTML {
+    footer(p(.text("Generated on \(date)")))
+}
+
+public func renderArticle(_ article: Article) -> Reader<World, HTML> {
+    Reader<World, Date>.asks { $0.currentDate() } <&> { (date: Date) in
+        htmlDocument(
+            title: article.title,
+            body: mconcat(article.blocks.map(renderBlock)) <> renderFooter(generatedOn: date)
+        )
+    }
+}
+
+public func writeArticle(_ article: Article, into directory: String) -> Reader<World, Result<Void, GeneratorError>> {
+    (renderArticle(article) <&> { (html: HTML) in html.rendered }) >>- { (markup: String) in
+        Reader<World, Result<Void, GeneratorError>>.asks { world -> Result<Void, GeneratorError> in
+            world.createDirectory(directory) >>- { world.writeFile("\(directory)/\(article.slug).html", markup) }
+        }
+    }
+}
