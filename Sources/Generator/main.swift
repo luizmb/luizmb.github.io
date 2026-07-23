@@ -1,7 +1,27 @@
 import GeneratorCore
 
 let includeDrafts = !CommandLine.arguments.contains("--publish")
-let allArticles = [curryingArticle, algebraOfCurryingArticle, constArticle]
+let allArticles = [
+    pureFunctionsArticle,
+    sideEffectsArticle,
+    coEffectsArticle,
+    referentialTransparencyArticle,
+    structsAsFrozenArgumentsArticle,
+    curryingArticle,
+    algebraOfCurryingArticle,
+    constArticle,
+    countingTypesArticle,
+    productTypesArticle,
+    sumTypesArticle,
+    neverAndVoidArticle,
+    functionCompositionArticle,
+    compositionIsAssociativeArticle,
+    pointFreeStyleArticle,
+    identityFunctionArticle,
+    firstClassFunctionsArticle,
+    mapArticle,
+    functorLawsArticle,
+]
 let articles = publishableArticles(allArticles, includeDrafts: includeDrafts)
 
 func report(_ path: String, _ result: Result<Void, GeneratorError>) {
