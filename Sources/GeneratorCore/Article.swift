@@ -24,12 +24,19 @@ public struct Article: Sendable {
     public let title: String
     public let slug: String
     public let emphasis: Emphasis
+    public let draft: Bool
     public let blocks: [ContentBlock]
 
-    public init(title: String, slug: String, emphasis: Emphasis, blocks: [ContentBlock]) {
+    public init(title: String, slug: String, emphasis: Emphasis, draft: Bool = false, blocks: [ContentBlock]) {
         self.title = title
         self.slug = slug
         self.emphasis = emphasis
+        self.draft = draft
         self.blocks = blocks
     }
+}
+
+/// Filters out draft articles for a publish build; a dev build (`includeDrafts: true`) sees everything.
+public func publishableArticles(_ articles: [Article], includeDrafts: Bool) -> [Article] {
+    includeDrafts ? articles : articles.filter { !$0.draft }
 }

@@ -4,6 +4,7 @@ let algebraOfCurryingArticle = Article(
     title: "The Algebra of Currying",
     slug: "algebra-of-currying",
     emphasis: .text,
+    draft: true,
     blocks: [
         .heading(level: .section, text: "How many functions are there?"),
         .paragraph("""

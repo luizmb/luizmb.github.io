@@ -4,6 +4,7 @@ let curryingArticle = Article(
     title: "Currying: One Argument at a Time",
     slug: "currying",
     emphasis: .text,
+    draft: true,
     blocks: [
         .heading(level: .section, text: "What currying does"),
         .paragraph("""

@@ -1,6 +1,8 @@
 import GeneratorCore
 
-let articles = [curryingArticle, algebraOfCurryingArticle]
+let includeDrafts = !CommandLine.arguments.contains("--publish")
+let allArticles = [curryingArticle, algebraOfCurryingArticle]
+let articles = publishableArticles(allArticles, includeDrafts: includeDrafts)
 
 func report(_ path: String, _ result: Result<Void, GeneratorError>) {
     switch result {
