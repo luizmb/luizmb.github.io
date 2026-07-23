@@ -1,6 +1,6 @@
 import GeneratorCore
 
-let articles = [curryingArticle]
+let articles = [curryingArticle, algebraOfCurryingArticle]
 
 func report(_ path: String, _ result: Result<Void, GeneratorError>) {
     switch result {
