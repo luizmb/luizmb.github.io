@@ -72,7 +72,7 @@ let curryingArticle = Article(
         `curry`:
         """),
         .code(language: .swift, source: """
-        public func curry<A: Sendable, B, C>(
+        func curry<A: Sendable, B, C>(
             _ function: @escaping @Sendable (A, B) -> C
         ) -> @Sendable (A) -> @Sendable (B) -> C {
             { (a: A) -> @Sendable (B) -> C in
@@ -104,6 +104,63 @@ let curryingArticle = Article(
         FP's `partialApply` is built directly on top: `partialApply(function, value)` is just \
         `curry(function)(value)` — fixing the first argument and handing back the remaining \
         curried function in one call, instead of writing `curry(f)(a)` yourself.
+        """),
+        .heading(level: .section, text: "Changing the order of parameters"),
+        .paragraph("""
+        Currying always fixes the first argument. That's fine for `add`, where order doesn't \
+        matter, but subtraction isn't commutative — sometimes you want to fix the second argument \
+        instead, and currying alone won't get you there.
+        """),
+        .code(language: .swift, source: """
+        func subtract(_ a: Int, _ b: Int) -> Int { a - b }
+
+        let tenMinus = curry(subtract)(10)
+        tenMinus(3)     // 7 — ten minus three
+        """),
+        .paragraph("""
+        `tenMinus` fixes `a`, because that's the only thing currying knows how to fix. To fix `b` \
+        instead you need to swap which argument comes first — that's what FP's `flip` family does, \
+        and it comes in a version for plain functions and one for already-curried ones. Here's the \
+        plain version, `flipU` (uncurried in, uncurried out):
+        """),
+        .code(language: .swift, source: """
+        func flipU<A, B, C>(
+            _ function: @escaping @Sendable (A, B) -> C
+        ) -> @Sendable (B, A) -> C {
+            { (b: B, a: A) -> C in
+                function(a, b)
+            }
+        }
+        """),
+        .code(language: .swift, source: """
+        let minusTen = curry(flipU(subtract))(10)
+        minusTen(3)     // -7 — three minus ten
+        """),
+        .paragraph("""
+        Flip first, then curry, and you get the partial application you actually wanted: `minusTen` \
+        subtracts ten from whatever it's given, instead of subtracting from ten. If the function is \
+        already curried, there's no need to flip-then-curry from scratch — `flip` does the same swap \
+        directly on the curried form:
+        """),
+        .code(language: .swift, source: """
+        func flip<A, B: Sendable, C>(
+            _ function: @escaping @Sendable (A) -> @Sendable (B) -> C
+        ) -> @Sendable (B) -> @Sendable (A) -> C {
+            { (b: B) -> @Sendable (A) -> C in
+                { (a: A) -> C in
+                    function(a)(b)
+                }
+            }
+        }
+        """),
+        .code(language: .swift, source: """
+        let minusTenAgain = flip(curry(subtract))(10)
+        minusTenAgain(3)     // -7 — same result, curried the whole way
+        """),
+        .paragraph("""
+        Same transformation, two entry points: swap the arguments before currying, or swap them \
+        after. Flipping and currying commute — it doesn't matter which order you apply them in, \
+        only that both arguments end up trapped in the order you actually need.
         """),
         .heading(level: .subsection, text: "Where this shows up in FP"),
         .paragraph("""
