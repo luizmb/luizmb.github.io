@@ -50,7 +50,13 @@ public func a(href: String, _ children: HTML) -> HTML {
     element("a", children, attributes: ["href": href])
 }
 
-public func htmlDocument(title: String, rootPath: String, body: HTML) -> HTML {
+/// Links are site-root-absolute ("/style.css", not "./style.css" or "../style.css")
+/// deliberately: relative paths break under clean-URL rewriting (e.g. `/index.html` ->
+/// `/index` -> `/` redirect chains some static hosts perform), since each redirect changes
+/// the directory depth the browser resolves relative links against. Absolute paths are
+/// immune to that — they require `dist/` itself to be the site's webroot, which is also
+/// the actual deployment target, not an assumption unique to local preview.
+public func htmlDocument(title: String, body: HTML) -> HTML {
     .raw("""
     <!doctype html>
     <html lang="en">
@@ -58,10 +64,10 @@ public func htmlDocument(title: String, rootPath: String, body: HTML) -> HTML {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>\(escapeText(title))</title>
-    <link rel="stylesheet" href="\(rootPath)/style.css" />
+    <link rel="stylesheet" href="/style.css" />
     </head>
     <body>
-    \(header(homeHref: "\(rootPath)/index.html").markup)
+    \(header().markup)
     <main class="article">
     \(body.markup)
     </main>
@@ -70,6 +76,6 @@ public func htmlDocument(title: String, rootPath: String, body: HTML) -> HTML {
     """)
 }
 
-func header(homeHref: String) -> HTML {
-    element("header", element("nav", a(href: homeHref, .text("ios.lu"))))
+func header() -> HTML {
+    element("header", element("nav", a(href: "/index.html", .text("ios.lu"))))
 }

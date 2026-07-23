@@ -44,7 +44,6 @@ public func renderArticle(_ article: Article) -> Reader<World, HTML> {
     Reader<World, Date>.asks { $0.currentDate() } <&> { (date: Date) in
         htmlDocument(
             title: article.title,
-            rootPath: "..",
             body: mconcat(article.blocks.map(renderBlock)) <> renderFooter(generatedOn: date)
         )
     }
@@ -63,13 +62,12 @@ public func writeStylesheet(to path: String) -> Reader<World, Result<Void, Gener
 }
 
 func articleListItem(_ article: Article) -> HTML {
-    li(a(href: "articles/\(article.slug).html", .text(article.title)))
+    li(a(href: "/articles/\(article.slug).html", .text(article.title)))
 }
 
 public func renderHomePage(_ articles: [Article]) -> HTML {
     htmlDocument(
         title: "ios.lu — Functional Programming",
-        rootPath: ".",
         body: mconcat([
             h1(.text("Functional Programming")),
             ul(mconcat(articles.map(articleListItem))),
