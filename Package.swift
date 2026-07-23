@@ -7,6 +7,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/luizmb/FP.git", from: "2.2.0"),
         .package(url: "https://github.com/luizmb/Hourglass.git", from: "1.0.1"),
+        .package(url: "https://github.com/swiftlang/swift-syntax.git", from: "603.0.1"),
     ],
     targets: [
         .target(
@@ -17,6 +18,8 @@ let package = Package(
                 .product(name: "DataStructure", package: "FP"),
                 .product(name: "DataStructureOperators", package: "FP"),
                 .product(name: "Hourglass", package: "Hourglass"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftParser", package: "swift-syntax"),
             ]
         ),
         .executableTarget(name: "Generator", dependencies: ["GeneratorCore"]),

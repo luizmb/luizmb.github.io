@@ -22,6 +22,10 @@ public func code(_ children: HTML, language: String? = nil) -> HTML {
     element("code", children, attributes: language.map { ["class": "language-\($0)"] } ?? [:])
 }
 
+public func span(_ className: String, _ children: HTML) -> HTML {
+    element("span", children, attributes: ["class": className])
+}
+
 public func img(src: String, alt: String) -> HTML {
     voidElement("img", attributes: ["src": src, "alt": alt])
 }
@@ -36,10 +40,14 @@ public func htmlDocument(title: String, body: HTML) -> HTML {
     <html lang="en">
     <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>\(escapeText(title))</title>
+    <link rel="stylesheet" href="../style.css" />
     </head>
     <body>
+    <main class="article">
     \(body.markup)
+    </main>
     </body>
     </html>
     """)

@@ -13,7 +13,13 @@ func renderBlock(_ block: ContentBlock) -> HTML {
     case .video(let url, let caption):
         renderVideo(url: url, caption: caption)
     case .code(let language, let source):
-        pre(code(.text(source), language: languageSlug(language)))
+        pre(code(highlightedCode(language: language, source: source), language: languageSlug(language)))
+    }
+}
+
+func highlightedCode(language: CodeLanguage, source: String) -> HTML {
+    switch language {
+    case .swift: highlightSwift(source)
     }
 }
 
@@ -49,4 +55,8 @@ public func writeArticle(_ article: Article, into directory: String) -> Reader<W
             world.createDirectory(directory) >>- { world.writeFile("\(directory)/\(article.slug).html", markup) }
         }
     }
+}
+
+public func writeStylesheet(to path: String) -> Reader<World, Result<Void, GeneratorError>> {
+    Reader<World, Result<Void, GeneratorError>>.asks { world in world.writeFile(path, siteStylesheet) }
 }
