@@ -6,11 +6,6 @@ public let siteStylesheet = """
   --muted: #6b7280;
   --code-bg: #f4f4f5;
   --code-border: #e4e4e7;
-
-  --token-keyword: #a626a4;
-  --token-string: #50a14f;
-  --token-number: #986801;
-  --token-comment: #a0a1a7;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,11 +15,6 @@ public let siteStylesheet = """
     --muted: #9ca3af;
     --code-bg: #1e2126;
     --code-border: #2c2f36;
-
-    --token-keyword: #c678dd;
-    --token-string: #98c379;
-    --token-number: #d19a66;
-    --token-comment: #7f848e;
   }
 }
 
@@ -71,15 +61,6 @@ figcaption {
   text-align: center;
 }
 
-pre {
-  background: var(--code-bg);
-  border: 1px solid var(--code-border);
-  border-radius: 0.5rem;
-  padding: 1rem;
-  overflow-x: auto;
-  margin: 0 0 1.25em;
-}
-
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 0.875em;
@@ -92,10 +73,37 @@ p code {
   padding: 0.1em 0.35em;
 }
 
-.token-keyword { color: var(--token-keyword); font-weight: 600; }
-.token-string { color: var(--token-string); }
-.token-number { color: var(--token-number); }
-.token-comment { color: var(--token-comment); font-style: italic; }
+/*
+ * Code blocks mimic the "Luba" Xcode theme verbatim (colors pulled directly from
+ * ~/Library/Developer/Xcode/UserData/FontAndColorThemes/Luba.xccolortheme) rather than
+ * following the page's own light/dark toggle — it's a dark editor theme, so the block
+ * stays a fixed dark "editor" island regardless of page mode.
+ */
+pre {
+  background: #1e2028;
+  border: 1px solid #2c2f36;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 0 0 1.25em;
+  color: #ffffff;
+}
+
+.token-keyword { color: #ffe400; }
+.token-string, .token-regex { color: #ff2700; }
+.token-number { color: #ff00e3; }
+.token-comment { color: #16ff00; font-style: italic; }
+.token-comment-doc { color: #17bf06; font-style: italic; }
+.token-mark { color: #92a1b1; font-style: italic; font-weight: 600; }
+.token-attribute { color: #22fef0; }
+.token-declaration-type { color: #5dd8ff; font-weight: 600; }
+.token-declaration-other { color: #41a1c0; }
+.token-type { color: #3ea58f; }
+.token-variable { color: #65dcf3; }
+.token-function-call { color: #3f90cf; }
+.token-constant { color: #00ffc1; }
+.token-macro { color: #e58800; }
+.token-preprocessor { color: #ff8f04; }
 
 footer {
   margin-top: 3rem;

@@ -29,7 +29,7 @@ struct RenderArticleTests {
         #expect(html.rendered.contains("<p>&lt;b&gt;hi&lt;/b&gt;</p>"))
         #expect(html.rendered.contains("<pre><code class=\"language-swift\">"))
         #expect(html.rendered.contains("<span class=\"token-keyword\">let</span>"))
-        #expect(html.rendered.contains("<span class=\"token-identifier\">x</span>"))
+        #expect(html.rendered.contains("<span class=\"token-declaration-other\">x</span>"))
         #expect(html.rendered.contains("<span class=\"token-number\">1</span>"))
         #expect(html.rendered.contains("Generated on \(fixedDate)"))
 
