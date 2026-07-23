@@ -1,4 +1,28 @@
 public let siteStylesheet = """
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
   --bg: #ffffff;
@@ -6,6 +30,7 @@ public let siteStylesheet = """
   --muted: #6b7280;
   --code-bg: #f4f4f5;
   --code-border: #e4e4e7;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -26,8 +51,26 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--mono);
+  font-variant-ligatures: contextual;
   line-height: 1.6;
+}
+
+header {
+  border-bottom: 1px solid var(--code-border);
+}
+
+header nav {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+header nav a {
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 main.article {
@@ -36,12 +79,29 @@ main.article {
   padding: 3rem 1.25rem;
 }
 
+main.article a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--code-border);
+  text-underline-offset: 0.2em;
+}
+
 h1, h2, h3 {
   line-height: 1.25;
 }
 
 p {
   margin: 0 0 1.25em;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 0.75rem;
 }
 
 img, video {
@@ -62,7 +122,8 @@ figcaption {
 }
 
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
+  font-variant-ligatures: contextual;
   font-size: 0.875em;
 }
 

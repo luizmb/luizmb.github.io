@@ -34,7 +34,23 @@ public func video(src: String) -> HTML {
     element("video", .identity, attributes: ["src": src, "controls": "controls"])
 }
 
-public func htmlDocument(title: String, body: HTML) -> HTML {
+public func h1(_ children: HTML) -> HTML {
+    element("h1", children)
+}
+
+public func ul(_ children: HTML) -> HTML {
+    element("ul", children)
+}
+
+public func li(_ children: HTML) -> HTML {
+    element("li", children)
+}
+
+public func a(href: String, _ children: HTML) -> HTML {
+    element("a", children, attributes: ["href": href])
+}
+
+public func htmlDocument(title: String, rootPath: String, body: HTML) -> HTML {
     .raw("""
     <!doctype html>
     <html lang="en">
@@ -42,13 +58,18 @@ public func htmlDocument(title: String, body: HTML) -> HTML {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>\(escapeText(title))</title>
-    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="\(rootPath)/style.css" />
     </head>
     <body>
+    \(header(homeHref: "\(rootPath)/index.html").markup)
     <main class="article">
     \(body.markup)
     </main>
     </body>
     </html>
     """)
+}
+
+func header(homeHref: String) -> HTML {
+    element("header", element("nav", a(href: homeHref, .text("ios.lu"))))
 }

@@ -11,6 +11,15 @@ extension World {
         writeFile: { path, contents in
             Result { try contents.write(toFile: path, atomically: true, encoding: .utf8) }
                 .mapError { GeneratorError.fileWriteFailed(path: path, reason: $0.localizedDescription) }
+        },
+        copyFile: { source, destination in
+            Result {
+                if FileManager.default.fileExists(atPath: destination) {
+                    try FileManager.default.removeItem(atPath: destination)
+                }
+                try FileManager.default.copyItem(atPath: source, toPath: destination)
+            }
+            .mapError { GeneratorError.fileCopyFailed(from: source, to: destination, reason: $0.localizedDescription) }
         }
     )
 }

@@ -42,22 +42,19 @@ let currying = Article(
 
 let articles = [currying]
 
-let stylesheetResult = writeStylesheet(to: "dist/style.css").runReader(.live)
-
-switch stylesheetResult {
-case .success:
-    print("Wrote dist/style.css")
-case .failure(let error):
-    print("Failed to write dist/style.css: \(error)")
-}
-
-for article in articles {
-    let result = writeArticle(article, into: "dist/articles").runReader(.live)
-
+func report(_ path: String, _ result: Result<Void, GeneratorError>) {
     switch result {
     case .success:
-        print("Wrote dist/articles/\(article.slug).html")
+        print("Wrote \(path)")
     case .failure(let error):
-        print("Failed to write dist/articles/\(article.slug).html: \(error)")
+        print("Failed to write \(path): \(error)")
     }
+}
+
+report("dist/style.css", writeStylesheet(to: "dist/style.css").runReader(.live))
+report("dist/fonts", writeFonts(into: "dist/fonts").runReader(.live))
+report("dist/index.html", writeHomePage(articles, to: "dist/index.html").runReader(.live))
+
+for article in articles {
+    report("dist/articles/\(article.slug).html", writeArticle(article, into: "dist/articles").runReader(.live))
 }
