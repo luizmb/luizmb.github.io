@@ -27,6 +27,11 @@ let allArticles = [
     theShapeOfMapArticle,
     functorLawsArticle,
     whatMapMustNotDoArticle,
+    whatIsACategoryArticle,
+    initialAndTerminalObjectsArticle,
+    functorsCategoricallyArticle,
+    naturalTransformationsArticle,
+    whySwiftCantSpellFunctorArticle,
 ]
 let articles = publishableArticles(allArticles, includeDrafts: includeDrafts)
 
