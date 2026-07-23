@@ -87,6 +87,17 @@ main.article a {
 
 h1, h2, h3 {
   line-height: 1.25;
+  margin: 0 0 0.75em;
+}
+
+h2 {
+  margin-top: 2em;
+  font-size: 1.5rem;
+}
+
+h3 {
+  margin-top: 1.75em;
+  font-size: 1.1875rem;
 }
 
 p {

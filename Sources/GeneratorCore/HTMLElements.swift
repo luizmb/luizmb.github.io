@@ -38,6 +38,14 @@ public func h1(_ children: HTML) -> HTML {
     element("h1", children)
 }
 
+public func h2(_ children: HTML) -> HTML {
+    element("h2", children)
+}
+
+public func h3(_ children: HTML) -> HTML {
+    element("h3", children)
+}
+
 public func ul(_ children: HTML) -> HTML {
     element("ul", children)
 }

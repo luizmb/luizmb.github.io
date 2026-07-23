@@ -6,14 +6,23 @@ import Foundation
 
 func renderBlock(_ block: ContentBlock) -> HTML {
     switch block {
+    case .heading(let level, let text):
+        heading(level, parseInline(text))
     case .paragraph(let text):
-        p(.text(text))
+        p(parseInline(text))
     case .image(let url, let altText):
         img(src: url, alt: altText)
     case .video(let url, let caption):
         renderVideo(url: url, caption: caption)
     case .code(let language, let source):
         pre(code(highlightedCode(language: language, source: source), language: languageSlug(language)))
+    }
+}
+
+func heading(_ level: HeadingLevel, _ children: HTML) -> HTML {
+    switch level {
+    case .section: h2(children)
+    case .subsection: h3(children)
     }
 }
 

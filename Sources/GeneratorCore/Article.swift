@@ -7,7 +7,13 @@ public enum CodeLanguage: Sendable {
     case swift
 }
 
+public enum HeadingLevel: Sendable {
+    case section
+    case subsection
+}
+
 public enum ContentBlock: Sendable {
+    case heading(level: HeadingLevel, text: String)
     case paragraph(String)
     case image(url: String, altText: String)
     case video(url: String, caption: String?)

@@ -68,6 +68,40 @@ struct RenderArticleTests {
 
         #expect(!html.rendered.contains("figcaption"))
     }
+
+    @Test("renders section and subsection headings")
+    func rendersHeadings() {
+        let article = Article(
+            title: "Sections",
+            slug: "sections",
+            emphasis: .text,
+            blocks: [
+                .heading(level: .section, text: "Overview"),
+                .heading(level: .subsection, text: "Details"),
+            ]
+        )
+        let world = World.test()
+
+        let html = renderArticle(article).runReader(world)
+
+        #expect(html.rendered.contains("<h2>Overview</h2>"))
+        #expect(html.rendered.contains("<h3>Details</h3>"))
+    }
+
+    @Test("renders inline code spans within a paragraph")
+    func rendersInlineCodeInParagraph() {
+        let article = Article(
+            title: "Inline",
+            slug: "inline",
+            emphasis: .text,
+            blocks: [.paragraph("call `f(a, b)` please")]
+        )
+        let world = World.test()
+
+        let html = renderArticle(article).runReader(world)
+
+        #expect(html.rendered.contains("<p>call <code>f(a, b)</code> please</p>"))
+    }
 }
 
 @Suite("writeArticle")
