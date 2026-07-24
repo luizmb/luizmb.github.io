@@ -88,9 +88,9 @@ let pureFunctionsArticle = Article(
         the answer is good forever; nothing about the world changes what it should have returned.
         """),
         .paragraph("""
-        Purity can break in two directions — a function can quietly do something to the world \
-        beyond its return value, or quietly let something from the world leak in beyond its \
-        parameters — and each of those is its own topic still to come.
+        Purity can break in two directions — a function can [[side-effects|quietly do something \
+        to the world beyond its return value]], or [[co-effects|quietly let something from the \
+        world leak in beyond its parameters]] — and each of those is its own topic still to come.
         """),
     ]
 )
