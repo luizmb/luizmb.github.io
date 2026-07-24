@@ -73,6 +73,7 @@ public func htmlDocument(title: String, body: HTML) -> HTML {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>\(escapeText(title))</title>
     <link rel="stylesheet" href="/style.css" />
+    <link rel="me" href="https://functional.cafe/@luiz" />
     </head>
     <body>
     \(header().markup)
