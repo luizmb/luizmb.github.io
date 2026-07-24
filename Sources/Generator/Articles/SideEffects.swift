@@ -30,24 +30,57 @@ let sideEffectsArticle = Article(
         print(nextID())   // 1
         print(nextID())   // 2
         """),
+        .paragraph("""
+        If your reaction is "that's not a bug, that's the whole point of an ID generator" — \
+        you're right, and that's exactly what makes this function dangerous. It looks useful. \
+        It is useful. Every codebase has one. The problem isn't what it does; it's what it \
+        quietly makes unsafe everywhere around it.
+        """),
+        .heading(level: .section, text: "The refactor that introduces a real bug"),
+        .paragraph("""
+        Here's `nextID()` doing its job. An order gets one fresh id, and two documents are \
+        printed from it — a shipping label and a receipt, which must obviously agree:
+        """),
+        .code(language: .swift, source: """
+        func makeShippingLabel(_ id: Int) -> String { "Package #\\(id)" }
+        func makeReceipt(_ id: Int) -> String { "Receipt for package #\\(id)" }
+
+        let id = nextID()
+        makeShippingLabel(id)   // "Package #1"
+        makeReceipt(id)         // "Receipt for package #1"
+        """),
+        .paragraph("""
+        Months later, someone tidying up decides `id` is a needless intermediate variable and \
+        inlines it — by hand, or with Xcode's own Editor, Refactor, Inline. Substituting a \
+        variable's definition for the variable is the most boring refactor there is; it can't \
+        change behavior. Except:
+        """),
+        .code(language: .swift, source: """
+        makeShippingLabel(nextID())   // "Package #2"
+        makeReceipt(nextID())         // "Receipt for package #3"
+        """),
+        .paragraph("""
+        The label says one number, the receipt says another. No crash, no compiler warning, no \
+        failing assertion — just a package whose paperwork silently stopped matching, discovered \
+        weeks later by whoever handles the confused customer. That's the real cost of the hidden \
+        mutation: not that `nextID()` misbehaves, but that a refactor which is provably safe on \
+        pure code became a bug factory, and nothing in any signature marked the danger zone.
+        """),
         .heading(level: .section, text: "Why equational reasoning breaks"),
         .paragraph("""
         In pure code you can take any expression, replace it with the value it computes, and \
         the program still means the same thing. `2 + 2` can be swapped for `4` anywhere it \
         appears, forever. That substitution is what makes reasoning about code tractable — you \
-        can read a call, know its answer, and stop thinking about it.
+        can read a call, know its answer, and stop thinking about it. And it's precisely the \
+        move the inline refactor makes: it treats `id` and the expression that produced it, \
+        `nextID()`, as interchangeable.
         """),
         .paragraph("""
-        `nextID()` breaks that substitution. The call on the first line above returned `1`. If \
-        `nextID()` really stood for the value `1`, replacing every later occurrence of \
-        `nextID()` with `1` should change nothing. It changes everything — the second line \
-        printed `2`, not `1`. The two occurrences of the exact same expression are not \
-        interchangeable, and the calls keep advancing every time the function runs again:
-        """),
-        .code(language: .swift, source: """
-        let a = nextID()   // 3
-        let b = nextID()   // 4
-        print(a == b)      // false — yet `a` and `b` are the same expression, called twice
+        For `nextID()`, they aren't. One `nextID()` call is not substitutable for another, \
+        because every call advances hidden state — the expression doesn't stand for a value, it \
+        stands for "a different value each time you evaluate me". Inline it once, and one \
+        evaluation becomes two. The refactor didn't break the rules; the function was never \
+        playing by them.
         """),
         .heading(level: .section, text: "What \"side effect\" means here"),
         .paragraph("""
@@ -88,6 +121,20 @@ let sideEffectsArticle = Article(
         The caller passes `counter1` — the counter `nextID` just handed back — into the next \
         call. State that used to live in a shared global now moves through arguments and return \
         values, one call at a time, in plain sight.
+        """),
+        .paragraph("""
+        And the label bug from earlier? It's now impossible to write by accident. Run the same \
+        inline refactor against the pure version and nothing changes, because the expression \
+        really does stand for its value:
+        """),
+        .code(language: .swift, source: """
+        makeShippingLabel(nextID(after: 0).id)   // "Package #1"
+        makeReceipt(nextID(after: 0).id)         // "Receipt for package #1" — still agreeing
+        """),
+        .paragraph("""
+        To get two different ids out of the pure version you have to visibly thread the counter \
+        forward — `nextID(after: counter1)` — which means diverging paperwork can't happen \
+        silently; it would have to be written on purpose, in plain sight.
         """),
         .paragraph("""
         Nothing clever happened here. The information that used to travel through a hidden \
