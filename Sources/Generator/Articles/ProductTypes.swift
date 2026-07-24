@@ -6,6 +6,9 @@ let productTypesArticle = Article(
     slug: "product-types",
     emphasis: .text,
     draft: true,
+    number: 10,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.basic, .algebraicDataTypes, .math, .dataStructures],
     blocks: [
         .heading(level: .section, text: "Two Bools, four values"),
         .paragraph("""

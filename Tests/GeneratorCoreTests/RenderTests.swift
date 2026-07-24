@@ -26,6 +26,7 @@ struct RenderArticleTests {
         let html = renderArticle(article).runReader(world)
 
         #expect(html.rendered.contains("<title>My &lt;Title&gt;</title>"))
+        #expect(html.rendered.contains("<h1>My &lt;Title&gt;</h1>"))
         #expect(html.rendered.contains("<p>&lt;b&gt;hi&lt;/b&gt;</p>"))
         #expect(html.rendered.contains("<pre><code class=\"language-swift\">"))
         #expect(html.rendered.contains("<span class=\"token-keyword\">let</span>"))
@@ -36,6 +37,37 @@ struct RenderArticleTests {
         let paragraphIndex = html.rendered.range(of: "<p>")?.lowerBound
         let codeIndex = html.rendered.range(of: "<pre>")?.lowerBound
         #expect(paragraphIndex != nil && codeIndex != nil && paragraphIndex! < codeIndex!)
+    }
+
+    @Test("renders number, publication date, and tags in the article header")
+    func rendersMetaAndTags() {
+        let article = Article(
+            title: "Tagged",
+            slug: "tagged",
+            emphasis: .text,
+            number: 7,
+            published: PublicationDate(year: 2026, month: 7, day: 24),
+            tags: [.basic, .categoryTheory],
+            blocks: []
+        )
+        let world = World.test()
+
+        let html = renderArticle(article).runReader(world)
+
+        #expect(html.rendered.contains("<div class=\"article-meta\">Article #7 · 2026-07-24</div>"))
+        #expect(html.rendered.contains("<span class=\"tag\">#basic</span>"))
+        #expect(html.rendered.contains("<span class=\"tag\">#category_theory</span>"))
+    }
+
+    @Test("omits the tags container and date when absent")
+    func omitsEmptyMeta() {
+        let article = Article(title: "Bare", slug: "bare", emphasis: .text, number: 3, blocks: [])
+        let world = World.test()
+
+        let html = renderArticle(article).runReader(world)
+
+        #expect(html.rendered.contains("<div class=\"article-meta\">Article #3</div>"))
+        #expect(!html.rendered.contains("article-tags"))
     }
 
     @Test("renders a video block with an escaped caption")

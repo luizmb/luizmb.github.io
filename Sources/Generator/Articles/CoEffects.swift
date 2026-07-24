@@ -5,6 +5,9 @@ let coEffectsArticle = Article(
     slug: "co-effects",
     emphasis: .text,
     draft: true,
+    number: 3,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.basic, .purity, .effects],
     blocks: [
         .heading(level: .section, text: "A function that reads the clock"),
         .paragraph("""

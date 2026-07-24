@@ -101,6 +101,29 @@ h1, h2, h3 {
   margin: 0 0 0.75em;
 }
 
+.article-meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.article-tags .tag {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 0.25rem;
+  padding: 0.15em 0.5em;
+}
+
 h2 {
   margin-top: 2em;
   font-size: 1.5rem;

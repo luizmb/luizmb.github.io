@@ -6,6 +6,9 @@ let compositionIsAssociativeArticle = Article(
     slug: "composition-is-associative",
     emphasis: .text,
     draft: true,
+    number: 17,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.intermediate, .composition, .laws, .math],
     blocks: [
         .heading(level: .section, text: "Two groupings, one answer"),
         .paragraph("""

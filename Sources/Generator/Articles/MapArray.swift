@@ -5,6 +5,9 @@ let mapArrayArticle = Article(
     slug: "map-array",
     emphasis: .text,
     draft: true,
+    number: 22,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.basic, .functor, .dataStructures],
     blocks: [
         .heading(level: .section, text: "From one slot to many"),
         .paragraph("""

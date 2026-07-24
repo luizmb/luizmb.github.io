@@ -5,6 +5,9 @@ let sideEffectsArticle = Article(
     slug: "side-effects",
     emphasis: .text,
     draft: true,
+    number: 2,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.basic, .purity, .effects],
     blocks: [
         .heading(level: .section, text: "A function that lies about its output"),
         .paragraph("""

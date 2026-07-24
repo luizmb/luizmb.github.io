@@ -5,6 +5,9 @@ let mapResultArticle = Article(
     slug: "map-result",
     emphasis: .text,
     draft: true,
+    number: 23,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.intermediate, .functor, .dataStructures],
     blocks: [
         .heading(level: .section, text: "A container with two sides"),
         .paragraph("""

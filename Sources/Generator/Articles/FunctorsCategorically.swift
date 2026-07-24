@@ -6,6 +6,9 @@ let functorsCategoricallyArticle = Article(
     slug: "functors-categorically",
     emphasis: .text,
     draft: true,
+    number: 30,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.advanced, .categoryTheory, .functor, .math, .laws],
     blocks: [
         .heading(level: .section, text: "The definition, stated properly"),
         .paragraph("""

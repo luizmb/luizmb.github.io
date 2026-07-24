@@ -5,6 +5,9 @@ let constArticle = Article(
     slug: "const",
     emphasis: .text,
     draft: true,
+    number: 8,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.basic, .helpers],
     blocks: [
         .heading(level: .section, text: "Ignoring the input"),
         .paragraph("""

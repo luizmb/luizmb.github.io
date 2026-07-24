@@ -6,6 +6,9 @@ let lazyValuesArticle = Article(
     slug: "lazy-values",
     emphasis: .text,
     draft: true,
+    number: 15,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.intermediate, .laziness, .currying],
     blocks: [
         .heading(level: .section, text: "Work you might not need"),
         .paragraph("""

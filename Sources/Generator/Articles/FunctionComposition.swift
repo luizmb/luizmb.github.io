@@ -5,6 +5,9 @@ let functionCompositionArticle = Article(
     slug: "function-composition",
     emphasis: .text,
     draft: true,
+    number: 16,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.basic, .composition],
     blocks: [
         .heading(level: .section, text: "Two functions, chained by hand"),
         .paragraph("""

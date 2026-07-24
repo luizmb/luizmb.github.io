@@ -5,6 +5,9 @@ let curryingArticle = Article(
     slug: "currying",
     emphasis: .text,
     draft: true,
+    number: 6,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.basic, .currying, .functions],
     blocks: [
         .heading(level: .section, text: "What currying does"),
         .paragraph("""
@@ -165,7 +168,7 @@ let curryingArticle = Article(
         .heading(level: .subsection, text: "Why it matters"),
         .paragraph("""
         Swift dropped its built-in curried function syntax years ago, but the pattern is still \
-        foundational — point-free composition and dependency injection both lean on exactly this \
+        foundational — tacit-style composition and dependency injection both lean on exactly this \
         shape: a function that takes its dependencies one at a time, deferring the real work until \
         the last one arrives.
         """),

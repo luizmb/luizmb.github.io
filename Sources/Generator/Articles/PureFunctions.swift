@@ -5,6 +5,9 @@ let pureFunctionsArticle = Article(
     slug: "pure-functions",
     emphasis: .text,
     draft: true,
+    number: 1,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.basic, .purity],
     blocks: [
         .heading(level: .section, text: "A function that never surprises you"),
         .paragraph("""

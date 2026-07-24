@@ -19,7 +19,7 @@ let allArticles = [
     lazyValuesArticle,
     functionCompositionArticle,
     compositionIsAssociativeArticle,
-    pointFreeStyleArticle,
+    tacitStyleArticle,
     identityFunctionArticle,
     semigroupsAndMonoidsArticle,
     mapOptionalArticle,

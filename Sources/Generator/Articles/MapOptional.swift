@@ -5,6 +5,9 @@ let mapOptionalArticle = Article(
     slug: "map-optional",
     emphasis: .text,
     draft: true,
+    number: 21,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.basic, .functor, .dataStructures],
     blocks: [
         .heading(level: .section, text: "The unwrap–transform–rewrap dance"),
         .paragraph("""

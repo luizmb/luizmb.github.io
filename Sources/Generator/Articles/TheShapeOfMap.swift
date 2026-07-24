@@ -5,6 +5,9 @@ let theShapeOfMapArticle = Article(
     slug: "the-shape-of-map",
     emphasis: .text,
     draft: true,
+    number: 25,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.intermediate, .functor],
     blocks: [
         .heading(level: .section, text: "Four containers, one closure"),
         .paragraph("""

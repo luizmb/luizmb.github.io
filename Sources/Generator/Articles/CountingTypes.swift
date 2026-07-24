@@ -6,6 +6,9 @@ let countingTypesArticle = Article(
     slug: "counting-types",
     emphasis: .text,
     draft: true,
+    number: 9,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.basic, .algebraicDataTypes, .math],
     blocks: [
         .heading(level: .section, text: "Every type has a size"),
         .paragraph("""

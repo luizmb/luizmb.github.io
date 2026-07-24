@@ -6,6 +6,9 @@ let algebraOfCurryingArticle = Article(
     slug: "algebra-of-currying",
     emphasis: .text,
     draft: true,
+    number: 14,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.intermediate, .currying, .algebra, .math],
     blocks: [
         .heading(level: .section, text: "How many functions are there?"),
         .paragraph("""

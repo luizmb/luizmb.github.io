@@ -6,6 +6,9 @@ let semigroupsAndMonoidsArticle = Article(
     slug: "semigroups-and-monoids",
     emphasis: .text,
     draft: true,
+    number: 20,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.intermediate, .semigroup, .monoid, .algebra, .laws],
     blocks: [
         .heading(level: .section, text: "You're already carrying the pieces"),
         .paragraph("""

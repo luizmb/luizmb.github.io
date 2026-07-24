@@ -5,6 +5,9 @@ let whatMapMustNotDoArticle = Article(
     slug: "what-map-must-not-do",
     emphasis: .text,
     draft: true,
+    number: 27,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.intermediate, .functor, .laws, .purity, .effects],
     blocks: [
         .heading(level: .section, text: "The laws cut both ways"),
         .paragraph("""

@@ -6,6 +6,9 @@ let initialAndTerminalObjectsArticle = Article(
     slug: "initial-terminal-objects",
     emphasis: .text,
     draft: true,
+    number: 29,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.advanced, .categoryTheory, .math, .algebraicDataTypes],
     blocks: [
         .heading(level: .section, text: "Characterizing without counting"),
         .paragraph("""

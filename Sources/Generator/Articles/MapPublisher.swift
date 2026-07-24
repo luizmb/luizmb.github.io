@@ -5,6 +5,9 @@ let mapPublisherArticle = Article(
     slug: "map-publisher",
     emphasis: .text,
     draft: true,
+    number: 24,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.intermediate, .functor, .dataStructures, .swift],
     blocks: [
         .heading(level: .section, text: "A container of values that don't exist yet"),
         .paragraph("""

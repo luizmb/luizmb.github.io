@@ -51,11 +51,39 @@ func renderFooter(generatedOn date: Date) -> HTML {
     footer(p(.text("Generated on \(date)")))
 }
 
+func articleMeta(_ article: Article) -> HTML {
+    element(
+        "div",
+        .text("Article #\(article.number)" + (article.published.map { " · \($0.iso)" } ?? "")),
+        attributes: ["class": "article-meta"]
+    )
+}
+
+func articleTags(_ tags: [Tag]) -> HTML {
+    tags.isEmpty
+        ? .identity
+        : element(
+            "div",
+            mconcat(tags.map { span("tag", .text("#\($0.rawValue)")) }),
+            attributes: ["class": "article-tags"]
+        )
+}
+
+func articleHeader(_ article: Article) -> HTML {
+    mconcat([
+        h1(.text(article.title)),
+        articleMeta(article),
+        articleTags(article.tags),
+    ])
+}
+
 public func renderArticle(_ article: Article) -> Reader<World, HTML> {
     Reader<World, Date>.asks { $0.currentDate() } <&> { (date: Date) in
         htmlDocument(
             title: article.title,
-            body: mconcat(article.blocks.map(renderBlock)) <> renderFooter(generatedOn: date)
+            body: articleHeader(article)
+                <> mconcat(article.blocks.map(renderBlock))
+                <> renderFooter(generatedOn: date)
         )
     }
 }

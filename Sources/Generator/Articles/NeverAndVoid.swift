@@ -6,6 +6,9 @@ let neverAndVoidArticle = Article(
     slug: "never-and-void",
     emphasis: .text,
     draft: true,
+    number: 12,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.intermediate, .algebraicDataTypes, .algebra, .math],
     blocks: [
         .heading(level: .section, text: "Void multiplies like one"),
         .paragraph("""

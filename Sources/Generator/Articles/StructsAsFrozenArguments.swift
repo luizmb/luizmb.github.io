@@ -5,6 +5,9 @@ let structsAsFrozenArgumentsArticle = Article(
     slug: "structs-as-frozen-arguments",
     emphasis: .text,
     draft: true,
+    number: 7,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.basic, .currying, .swift],
     blocks: [
         .heading(level: .section, text: "A tax bracket, two ways"),
         .paragraph("""

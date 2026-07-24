@@ -5,6 +5,9 @@ let whySwiftCantSpellFunctorArticle = Article(
     slug: "why-swift-cant-spell-functor",
     emphasis: .text,
     draft: true,
+    number: 32,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.advanced, .categoryTheory, .functor, .swift],
     blocks: [
         .heading(level: .section, text: "The step that looks inevitable"),
         .paragraph("""

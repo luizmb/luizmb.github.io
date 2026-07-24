@@ -5,6 +5,9 @@ let firstClassFunctionsArticle = Article(
     slug: "first-class-functions",
     emphasis: .text,
     draft: true,
+    number: 5,
+    published: PublicationDate(year: 2026, month: 7, day: 24),
+    tags: [.basic, .functions],
     blocks: [
         .heading(level: .section, text: "A function is just a value"),
         .paragraph("""
