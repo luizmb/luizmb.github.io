@@ -32,6 +32,8 @@ public let siteStylesheet = """
   --code-border: #e4e4e7;
   --inline-code-bg: #fbeae8;
   --inline-code-fg: #b5433d;
+  --link: #0b63ce;
+  --link-hover: #084b9e;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
@@ -44,6 +46,8 @@ public let siteStylesheet = """
     --code-border: #2c2f36;
     --inline-code-bg: #292927;
     --inline-code-fg: #da615c;
+    --link: #58a6ff;
+    --link-hover: #85c0ff;
   }
 }
 
@@ -89,11 +93,23 @@ main.article {
   padding: 3rem 1.25rem;
 }
 
-main.article a {
-  color: var(--fg);
+/*
+ * Links are deliberately loud — accent color, solid underline, a touch bolder — so they can
+ * never be mistaken for body text. Visited links keep the exact same color on purpose: on a
+ * reference site, "have I clicked this before" is noise, not signal.
+ */
+main.article a,
+main.article a:visited {
+  color: var(--link);
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--code-border);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.2em;
+}
+
+main.article a:hover {
+  color: var(--link-hover);
+  text-decoration-thickness: 2.5px;
 }
 
 h1, h2, h3 {
