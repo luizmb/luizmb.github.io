@@ -79,10 +79,11 @@ let whatIsACategoryArticle = Article(
         """),
         .paragraph("""
         Data supplied. That leaves the two laws — and both were verified with running code, \
-        earlier in this series, in articles that never used the word "category". Composition Is \
-        Associative checked the first law across three- and four-function chains. The Identity \
-        Function checked the second, composing `identity` on both sides of a real function. So \
-        this article stands alone as proof, here is one instance of each, compact. Associativity:
+        earlier in this series, in articles that never used the word "category". \
+        [[composition-is-associative|Composition Is Associative]] checked the first law across \
+        three- and four-function chains. [[identity-function|The Identity Function]] checked \
+        the second, composing `identity` on both sides of a real function. So this article \
+        stands alone as proof, here is one instance of each, compact. Associativity:
         """),
         .code(language: .swift, source: """
         func double(_ x: Int) -> Int { x * 2 }

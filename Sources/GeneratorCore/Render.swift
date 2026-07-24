@@ -4,12 +4,12 @@ import DataStructure
 import DataStructureOperators
 import Foundation
 
-func renderBlock(_ block: ContentBlock) -> HTML {
+func renderBlock(_ block: ContentBlock, links: [String: LinkTarget]) -> HTML {
     switch block {
     case .heading(let level, let text):
-        heading(level, parseInline(text))
+        heading(level, parseInline(text, links: links))
     case .paragraph(let text):
-        p(parseInline(text))
+        p(parseInline(text, links: links))
     case .image(let url, let altText):
         img(src: url, alt: altText)
     case .video(let url, let caption):
@@ -81,19 +81,23 @@ func articleHeader(_ article: Article) -> HTML {
     ])
 }
 
-public func renderArticle(_ article: Article) -> Reader<World, HTML> {
+public func renderArticle(_ article: Article, links: [String: LinkTarget] = [:]) -> Reader<World, HTML> {
     Reader<World, Date>.asks { $0.currentDate() } <&> { (date: Date) in
         htmlDocument(
             title: article.title,
             body: articleHeader(article)
-                <> mconcat(article.blocks.map(renderBlock))
+                <> mconcat(article.blocks.map { renderBlock($0, links: links) })
                 <> renderFooter(generatedOn: date)
         )
     }
 }
 
-public func writeArticle(_ article: Article, into directory: String) -> Reader<World, Result<Void, GeneratorError>> {
-    (renderArticle(article) <&> { (html: HTML) in html.rendered }) >>- { (markup: String) in
+public func writeArticle(
+    _ article: Article,
+    into directory: String,
+    links: [String: LinkTarget] = [:]
+) -> Reader<World, Result<Void, GeneratorError>> {
+    (renderArticle(article, links: links) <&> { (html: HTML) in html.rendered }) >>- { (markup: String) in
         Reader<World, Result<Void, GeneratorError>>.asks { world -> Result<Void, GeneratorError> in
             world.createDirectory(directory) >>- { world.writeFile("\(directory)/\(article.slug).html", markup) }
         }

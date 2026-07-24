@@ -12,11 +12,11 @@ let neverAndVoidArticle = Article(
     blocks: [
         .heading(level: .section, text: "Void multiplies like one"),
         .paragraph("""
-        Counting Types established two boundary cases: `Void` has exactly one possible \
-        value, `()`, and `Never` has none. Product Types gave multiplication a meaning — \
-        `(A, B)` has as many values as `A` times `B`. Put those two facts together and \
-        `Void` starts to look suspiciously like the number 1: multiplying by it should \
-        change nothing.
+        [[counting-types|Counting Types]] established two boundary cases: `Void` has exactly \
+        one possible value, `()`, and `Never` has none. [[product-types|Product Types]] gave \
+        multiplication a meaning — `(A, B)` has as many values as `A` times `B`. Put those two \
+        facts together and `Void` starts to look suspiciously like the number 1: multiplying \
+        by it should change nothing.
         """),
         .code(language: .swift, source: """
         // (Bool, Void) has 2 * 1 = 2 possible values — the same 2 as Bool alone.
