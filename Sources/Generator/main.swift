@@ -55,6 +55,7 @@ func report(_ path: String, _ result: Result<Void, GeneratorError>) {
     }
 }
 
+report("dist/", prepareSite(at: "dist").runReader(.live))
 report("dist/style.css", writeStylesheet(to: "dist/style.css").runReader(.live))
 report("dist/fonts", writeFonts(into: "dist/fonts").runReader(.live))
 report("dist/index.html", writeHomePage(articles, to: "dist/index.html").runReader(.live))

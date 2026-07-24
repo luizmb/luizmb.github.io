@@ -104,6 +104,13 @@ public func writeArticle(
     }
 }
 
+/// Creates the output root. Must run before any write that targets a bare path in it —
+/// discovered the hard way when a fully deleted `dist/` made the stylesheet write fail
+/// while later steps (whose own subdirectory creation resurrects the root) succeeded.
+public func prepareSite(at directory: String) -> Reader<World, Result<Void, GeneratorError>> {
+    Reader<World, Result<Void, GeneratorError>>.asks { world in world.createDirectory(directory) }
+}
+
 public func writeStylesheet(to path: String) -> Reader<World, Result<Void, GeneratorError>> {
     Reader<World, Result<Void, GeneratorError>>.asks { world in world.writeFile(path, siteStylesheet) }
 }
