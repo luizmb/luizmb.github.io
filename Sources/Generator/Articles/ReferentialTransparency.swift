@@ -88,14 +88,15 @@ let referentialTransparencyArticle = Article(
         """),
         .heading(level: .section, text: "Two ways to break it, one reason it matters"),
         .paragraph("""
-        The previous two articles already showed this without naming it. `exportRow` broke the \
-        substitution by mutating hidden state — after it ran, `priceLabel(19.99)` stopped being \
-        replaceable by the `"$19.99"` it had produced all along, because something it silently \
-        depended on had been edited from another file. `isBusinessHours()` broke it by reading \
-        hidden state — call it again and it can give a different answer, because something \
-        outside the call changed. A side effect hides what the call changes; a co-effect hides \
-        what the call depends on. Both are different doors into the same room: an expression \
-        that isn't a reliable stand-in for its value.
+        The previous two articles already showed this without naming it. `previewTotal` broke \
+        the substitution by mutating hidden state — after it ran, `total(of: cart)` stopped \
+        being replaceable by the `100.0` it had produced all along, because the object it \
+        silently depended on had been edited by a function that promised to only look. \
+        `parsePrice` broke it by reading hidden state — the same call on the same string stands \
+        for `19.99` on one phone and `nil` on another, because a region setting nobody wrote \
+        down was an input all along. A side effect hides what the call changes; a co-effect \
+        hides what the call depends on. Both are different doors into the same room: an \
+        expression that isn't a reliable stand-in for its value.
         """),
         .paragraph("""
         That's why the formal definition earns its keep. A referentially transparent call is \

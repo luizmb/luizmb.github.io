@@ -7,126 +7,118 @@ let sideEffectsArticle = Article(
     draft: true,
     number: 2,
     published: PublicationDate(year: 2026, month: 7, day: 24),
-    tags: [.basic, .purity, .effects],
+    tags: [.basic, .purity, .effects, .swift],
     blocks: [
-        .heading(level: .section, text: "A pattern every codebase has"),
+        .heading(level: .section, text: "A cart and its total"),
         .paragraph("""
-        Formatters are expensive to create, so the standard advice — good advice — is to make \
-        one and share it. Here's the shared price formatter, and the function every screen in \
-        the app uses to show a price:
+        A shopping cart, in the shape most apps give it — a class, because it's the one shared \
+        model object the whole checkout flow talks to:
         """),
         .code(language: .swift, source: """
-        import Foundation
-
-        let priceFormatter: NumberFormatter = {
-            let formatter = NumberFormatter()
-            formatter.numberStyle = .currency
-            formatter.locale = Locale(identifier: "en_US")
-            return formatter
-        }()
-
-        func priceLabel(_ amount: Double) -> String {
-            priceFormatter.string(from: NSNumber(value: amount)) ?? "\\(amount)"
+        final class Cart {
+            var items: [Double]
+            var discountRate: Double = 0
+            init(items: [Double]) { self.items = items }
         }
 
-        priceLabel(19.99)   // "$19.99"
+        func total(of cart: Cart) -> Double {
+            cart.items.reduce(0, +) * (1 - cart.discountRate)
+        }
+
+        let cart = Cart(items: [60, 40])
+        total(of: cart)   // 100.0
         """),
+        .heading(level: .section, text: "The subtle mutation"),
         .paragraph("""
-        `priceLabel` has the signature `(Double) -> String`, it's three lines long, it has \
-        shipped for years, and it is not the function this article is about.
-        """),
-        .heading(level: .section, text: "The subtle mutation, somewhere else entirely"),
-        .paragraph("""
-        In another file, someone builds a CSV export. The spec says whole dollars, and the \
-        shared formatter is right there — creating a second one would be wasteful, and there's \
-        a property for exactly this:
+        Marketing wants a promo banner: "With SUMMER20, you'd pay $80!" — shown before the \
+        customer applies anything. Someone writes the obvious helper. To compute the would-be \
+        total, it stages the rate on the cart and reuses `total(of:)`, which already knows the \
+        math:
         """),
         .code(language: .swift, source: """
-        func exportRow(_ amount: Double) -> String {
-            priceFormatter.maximumFractionDigits = 0   // the CSV spec wants whole dollars
-            return priceFormatter.string(from: NSNumber(value: amount)) ?? ""
+        func previewTotal(applying rate: Double, to cart: Cart) -> Double {
+            cart.discountRate = rate
+            return total(of: cart)
         }
 
-        exportRow(19.99)   // "$20" — exactly what the spec asked for
+        previewTotal(applying: 0.2, to: cart)   // 80.0 — exactly right, banner ships
         """),
         .paragraph("""
-        Look at how little there is to see. One assignment, reading like routine local \
-        configuration — set up the formatter, use the formatter, the same idiom as the \
-        initializer above it. `exportRow` compiles, its tests pass, its output is exactly right. \
-        Its signature says `(Double) -> String`, and both the `Double` and the `String` are \
-        beyond reproach. What the signature doesn't say is that the function has a second \
-        output: it leaves the shared formatter reconfigured, for everyone, forever.
+        Read that function the way a reviewer would. Its name says preview. Its return type says \
+        `Double`, and the `Double` is correct. The assignment on its first line looks like \
+        staging a computation — set up the input, run the math, hand back the number. And look \
+        at the call site: no `&`, no `inout`, no `var` anywhere. `cart` is even declared with \
+        `let`. Nothing on the page admits that anything can change.
         """),
         .heading(level: .section, text: "Boom"),
         .code(language: .swift, source: """
-        priceLabel(19.99)   // "$19.99"
-        exportRow(19.99)    // "$20"    — correct, per the spec
-        priceLabel(19.99)   // "$20"    — same call as line one, different answer
+        total(of: cart)                         // 100.0
+        previewTotal(applying: 0.2, to: cart)   // 80.0 — "just a preview"
+        total(of: cart)                         // 80.0 — checkout charges this
         """),
         .paragraph("""
-        Every price in the app just lost its cents. Not at export time — from export time on. \
-        The bug report reads "prices show rounded amounts, but checkout charges the real \
-        total", which for a store is somewhere between embarrassing and a legal problem. And \
-        it's a nightmare to chase: `priceLabel` reproduces the bug only if some export ran \
-        first, in any screen, any time earlier in the session. Test `priceLabel` in isolation \
-        and it's flawless. Read its three lines and they haven't changed in years. The guilty \
-        line isn't in the function that misbehaves, isn't in the same file, and looks like \
-        setup code.
+        The preview never got undone. Every customer whose screen merely rendered that banner \
+        now checks out with 20% off — whether they used the code or not. And notice who reports \
+        this bug: nobody. Customers who pay less don't complain, support hears nothing, every \
+        test that builds a fresh cart passes. The company just quietly earns 20% less on every \
+        order where a banner happened to appear, until someone in finance asks why revenue \
+        dipped, weeks later, with nothing in the crash logs — because nothing crashed.
         """),
         .paragraph("""
-        Notice what broke, formally: the same expression, `priceLabel(19.99)`, produced two \
-        different values in one program run. Before the export it could be replaced by \
-        `"$19.99"`; after, it couldn't. Whether a call can be swapped for its result — the \
-        substitution that makes code readable one piece at a time — stopped being a property \
-        of `priceLabel` and became a property of everything that ran before it.
+        Notice what broke, formally: `total(of: cart)` appears twice with the same argument and \
+        produces two different values, because a function that ran in between — one whose name \
+        and signature promised a harmless read — left the world edited behind it.
         """),
         .heading(level: .section, text: "What \"side effect\" means here"),
         .paragraph("""
-        `exportRow` reaches outside its own scope and mutates something that lives elsewhere — \
-        one property of a shared object. That mutation is invisible in the type signature: \
-        `(Double) -> String` promises a string and delivers a correct one, while the real \
-        damage travels through a channel no signature mentions. That's a side effect: a hidden, \
-        mutated output riding along with the visible one. The function doesn't lie about what \
-        it returns — it lies about what it did.
+        `previewTotal` reaches into an object that outlives the call and mutates it. That \
+        mutation is invisible in its type: `(Double, Cart) -> Double` promises a number and \
+        delivers the right one, while the real damage travels through a channel no signature \
+        mentions. That's a side effect: a hidden, mutated output riding along with the visible \
+        one. The function doesn't lie about what it returns — it lies about what it did.
         """),
         .paragraph("""
-        And notice that `priceLabel` was never innocent either: it silently depends on the \
-        shared formatter's state — a hidden input. Hidden outputs and hidden inputs are two \
-        ends of the same wire: someone writes where no signature admits writing, someone reads \
-        where no signature admits reading, and the bug lives in the wire between them. The \
-        reading side — the co-effect — gets its own article next.
+        Swift deserves a special mention for how well it hid this. Had `Cart` been a struct, \
+        that assignment wouldn't compile — the function would need `inout Cart`, the call site \
+        would need `&cart`, and the `let` would refuse outright: three separate declarations of \
+        "this can change", enforced by the compiler. A class binding pins only the reference, \
+        not the object, so `let cart` reads as a promise of immutability and keeps none of it. \
+        Reference semantics are how a mutation crosses the codebase without leaving a mark at \
+        a single call site.
         """),
-        .heading(level: .section, text: "The pure fix: own your configuration"),
         .paragraph("""
-        The fix isn't cleverness, it's ownership. A function that needs a differently-configured \
-        formatter builds its own, uses it, and lets it go — nothing shared, nothing left behind:
+        There's a second victim in the story: `total(of:)` itself. It silently depends on \
+        `discountRate` — state someone else can edit at any time — which is a hidden input, the \
+        mirror image of this article's hidden output. That side of the wire gets its own \
+        article, next.
+        """),
+        .heading(level: .section, text: "The pure fix: preview by calculating, not rehearsing"),
+        .paragraph("""
+        A preview is a calculation, not a rehearsal. The fix is to make the math a pure function \
+        of its actual inputs — items and a rate — so asking "what would the total be?" doesn't \
+        require touching the cart at all:
         """),
         .code(language: .swift, source: """
-        func exportRow(_ amount: Double) -> String {
-            let formatter = NumberFormatter()
-            formatter.numberStyle = .currency
-            formatter.locale = Locale(identifier: "en_US")
-            formatter.maximumFractionDigits = 0
-            return formatter.string(from: NSNumber(value: amount)) ?? ""
+        func total(of items: [Double], discountRate: Double) -> Double {
+            items.reduce(0, +) * (1 - discountRate)
         }
-        """),
-        .code(language: .swift, source: """
-        priceLabel(19.99)   // "$19.99"
-        exportRow(19.99)    // "$20"
-        priceLabel(19.99)   // "$19.99" — unbothered, no matter what ran before
-        """),
-        .paragraph("""
-        If creating formatters per call genuinely costs too much, sharing is still fine — under \
-        one rule: a shared formatter is configured once, at creation, and never written to \
-        again. One frozen formatter per configuration, treated as read-only forever. Shared \
-        immutable state can't carry a side effect, because there's nothing left to mutate; it's \
-        shared mutable state that turns every function touching it into a suspect.
+
+        total(of: cart.items, discountRate: cart.discountRate)   // 100.0
+        total(of: cart.items, discountRate: 0.2)                 // 80.0 — the preview
+        total(of: cart.items, discountRate: cart.discountRate)   // 100.0 — cart untouched
         """),
         .paragraph("""
-        Either way, the principle is the same: the configuration a function depends on becomes \
-        something it owns or something that cannot change — never something it quietly edits \
-        out from under everyone else. `exportRow`'s output is once again exactly what its \
-        signature admits to: one string, and nothing else.
+        The banner gets its number, the cart keeps its state, and applying a discount for real \
+        becomes what it always should have been: a deliberate, visible write when the customer \
+        actually redeems the code — not a leftover from rendering a banner. If you want the \
+        compiler on your side too, make `Cart` a struct: every remaining mutation then has to \
+        announce itself with `var`, `inout`, and `&` at each call site.
+        """),
+        .paragraph("""
+        The principle is the same as ever: information that used to travel through a hidden \
+        channel — a shared object edited on the sly — now travels through visible ones, \
+        arguments in and a return value out. A function that computes an answer shouldn't \
+        change the world to find it.
         """),
     ]
 )
