@@ -9,139 +9,124 @@ let sideEffectsArticle = Article(
     published: PublicationDate(year: 2026, month: 7, day: 24),
     tags: [.basic, .purity, .effects],
     blocks: [
-        .heading(level: .section, text: "A function that lies about its output"),
+        .heading(level: .section, text: "A pattern every codebase has"),
         .paragraph("""
-        `nextID()` has the signature `() -> Int`. Nothing in that signature says the answer \
-        depends on how many times you've already called it. But it does:
+        Formatters are expensive to create, so the standard advice — good advice — is to make \
+        one and share it. Here's the shared price formatter, and the function every screen in \
+        the app uses to show a price:
         """),
         .code(language: .swift, source: """
-        var counter = 0
+        import Foundation
 
-        func nextID() -> Int {
-            counter += 1
-            return counter
+        let priceFormatter: NumberFormatter = {
+            let formatter = NumberFormatter()
+            formatter.numberStyle = .currency
+            formatter.locale = Locale(identifier: "en_US")
+            return formatter
+        }()
+
+        func priceLabel(_ amount: Double) -> String {
+            priceFormatter.string(from: NSNumber(value: amount)) ?? "\\(amount)"
         }
-        """),
-        .paragraph("""
-        Call it twice in a row — same function, same (empty) arguments — and you get two \
-        different results:
-        """),
-        .code(language: .swift, source: """
-        print(nextID())   // 1
-        print(nextID())   // 2
-        """),
-        .paragraph("""
-        If your reaction is "that's not a bug, that's the whole point of an ID generator" — \
-        you're right, and that's exactly what makes this function dangerous. It looks useful. \
-        It is useful. Every codebase has one. The problem isn't what it does; it's what it \
-        quietly makes unsafe everywhere around it.
-        """),
-        .heading(level: .section, text: "The refactor that introduces a real bug"),
-        .paragraph("""
-        Here's `nextID()` doing its job. An order gets one fresh id, and two documents are \
-        printed from it — a shipping label and a receipt, which must obviously agree:
-        """),
-        .code(language: .swift, source: """
-        func makeShippingLabel(_ id: Int) -> String { "Package #\\(id)" }
-        func makeReceipt(_ id: Int) -> String { "Receipt for package #\\(id)" }
 
-        let id = nextID()
-        makeShippingLabel(id)   // "Package #1"
-        makeReceipt(id)         // "Receipt for package #1"
+        priceLabel(19.99)   // "$19.99"
         """),
         .paragraph("""
-        Months later, someone tidying up decides `id` is a needless intermediate variable and \
-        inlines it — by hand, or with Xcode's own Editor, Refactor, Inline. Substituting a \
-        variable's definition for the variable is the most boring refactor there is; it can't \
-        change behavior. Except:
+        `priceLabel` has the signature `(Double) -> String`, it's three lines long, it has \
+        shipped for years, and it is not the function this article is about.
+        """),
+        .heading(level: .section, text: "The subtle mutation, somewhere else entirely"),
+        .paragraph("""
+        In another file, someone builds a CSV export. The spec says whole dollars, and the \
+        shared formatter is right there — creating a second one would be wasteful, and there's \
+        a property for exactly this:
         """),
         .code(language: .swift, source: """
-        makeShippingLabel(nextID())   // "Package #2"
-        makeReceipt(nextID())         // "Receipt for package #3"
+        func exportRow(_ amount: Double) -> String {
+            priceFormatter.maximumFractionDigits = 0   // the CSV spec wants whole dollars
+            return priceFormatter.string(from: NSNumber(value: amount)) ?? ""
+        }
+
+        exportRow(19.99)   // "$20" — exactly what the spec asked for
         """),
         .paragraph("""
-        The label says one number, the receipt says another. No crash, no compiler warning, no \
-        failing assertion — just a package whose paperwork silently stopped matching, discovered \
-        weeks later by whoever handles the confused customer. That's the real cost of the hidden \
-        mutation: not that `nextID()` misbehaves, but that a refactor which is provably safe on \
-        pure code became a bug factory, and nothing in any signature marked the danger zone.
+        Look at how little there is to see. One assignment, reading like routine local \
+        configuration — set up the formatter, use the formatter, the same idiom as the \
+        initializer above it. `exportRow` compiles, its tests pass, its output is exactly right. \
+        Its signature says `(Double) -> String`, and both the `Double` and the `String` are \
+        beyond reproach. What the signature doesn't say is that the function has a second \
+        output: it leaves the shared formatter reconfigured, for everyone, forever.
         """),
-        .heading(level: .section, text: "Why equational reasoning breaks"),
-        .paragraph("""
-        In pure code you can take any expression, replace it with the value it computes, and \
-        the program still means the same thing. `2 + 2` can be swapped for `4` anywhere it \
-        appears, forever. That substitution is what makes reasoning about code tractable — you \
-        can read a call, know its answer, and stop thinking about it. And it's precisely the \
-        move the inline refactor makes: it treats `id` and the expression that produced it, \
-        `nextID()`, as interchangeable.
+        .heading(level: .section, text: "Boom"),
+        .code(language: .swift, source: """
+        priceLabel(19.99)   // "$19.99"
+        exportRow(19.99)    // "$20"    — correct, per the spec
+        priceLabel(19.99)   // "$20"    — same call as line one, different answer
         """),
         .paragraph("""
-        For `nextID()`, they aren't. One `nextID()` call is not substitutable for another, \
-        because every call advances hidden state — the expression doesn't stand for a value, it \
-        stands for "a different value each time you evaluate me". Inline it once, and one \
-        evaluation becomes two. The refactor didn't break the rules; the function was never \
-        playing by them.
+        Every price in the app just lost its cents. Not at export time — from export time on. \
+        The bug report reads "prices show rounded amounts, but checkout charges the real \
+        total", which for a store is somewhere between embarrassing and a legal problem. And \
+        it's a nightmare to chase: `priceLabel` reproduces the bug only if some export ran \
+        first, in any screen, any time earlier in the session. Test `priceLabel` in isolation \
+        and it's flawless. Read its three lines and they haven't changed in years. The guilty \
+        line isn't in the function that misbehaves, isn't in the same file, and looks like \
+        setup code.
+        """),
+        .paragraph("""
+        Notice what broke, formally: the same expression, `priceLabel(19.99)`, produced two \
+        different values in one program run. Before the export it could be replaced by \
+        `"$19.99"`; after, it couldn't. Whether a call can be swapped for its result — the \
+        substitution that makes code readable one piece at a time — stopped being a property \
+        of `priceLabel` and became a property of everything that ran before it.
         """),
         .heading(level: .section, text: "What \"side effect\" means here"),
         .paragraph("""
-        `nextID()` reaches outside its own arguments to mutate something that lives elsewhere \
-        — a global variable, in this case. That mutation is invisible in the type signature: \
-        `() -> Int` promises nothing about `counter`. Each call leaves the world changed for the \
-        next call, which is exactly what makes the output unpredictable from the call site \
-        alone. That's a side effect: a hidden, mutated output. The dual problem — a function \
-        that looks self-contained but secretly reads hidden ambient input instead of mutating \
-        anything — is a co-effect, and it gets its own article.
+        `exportRow` reaches outside its own scope and mutates something that lives elsewhere — \
+        one property of a shared object. That mutation is invisible in the type signature: \
+        `(Double) -> String` promises a string and delivers a correct one, while the real \
+        damage travels through a channel no signature mentions. That's a side effect: a hidden, \
+        mutated output riding along with the visible one. The function doesn't lie about what \
+        it returns — it lies about what it did.
         """),
-        .heading(level: .section, text: "The pure fix: thread the counter through"),
         .paragraph("""
-        Instead of reaching out to a shared counter, pass the current counter value in as an \
-        argument, and hand back the next counter value alongside the id. Nothing is mutated — \
-        the "next state" is just part of what the function returns:
+        And notice that `priceLabel` was never innocent either: it silently depends on the \
+        shared formatter's state — a hidden input. Hidden outputs and hidden inputs are two \
+        ends of the same wire: someone writes where no signature admits writing, someone reads \
+        where no signature admits reading, and the bug lives in the wire between them. The \
+        reading side — the co-effect — gets its own article next.
+        """),
+        .heading(level: .section, text: "The pure fix: own your configuration"),
+        .paragraph("""
+        The fix isn't cleverness, it's ownership. A function that needs a differently-configured \
+        formatter builds its own, uses it, and lets it go — nothing shared, nothing left behind:
         """),
         .code(language: .swift, source: """
-        func nextID(after counter: Int) -> (id: Int, nextCounter: Int) {
-            let next = counter + 1
-            return (id: next, nextCounter: next)
+        func exportRow(_ amount: Double) -> String {
+            let formatter = NumberFormatter()
+            formatter.numberStyle = .currency
+            formatter.locale = Locale(identifier: "en_US")
+            formatter.maximumFractionDigits = 0
+            return formatter.string(from: NSNumber(value: amount)) ?? ""
         }
         """),
-        .paragraph("""
-        Now the substitution principle holds again. `nextID(after: 0)` always returns \
-        `(id: 1, nextCounter: 1)` — not "usually", not "the first time", always — no matter how \
-        many times you call it or what happened earlier in the program:
-        """),
         .code(language: .swift, source: """
-        var counter = 0
-        let (id1, counter1) = nextID(after: counter)
-        let (id2, counter2) = nextID(after: counter1)
-
-        print(id1, counter1)   // 1 1
-        print(id2, counter2)   // 2 2
+        priceLabel(19.99)   // "$19.99"
+        exportRow(19.99)    // "$20"
+        priceLabel(19.99)   // "$19.99" — unbothered, no matter what ran before
         """),
         .paragraph("""
-        The caller passes `counter1` — the counter `nextID` just handed back — into the next \
-        call. State that used to live in a shared global now moves through arguments and return \
-        values, one call at a time, in plain sight.
+        If creating formatters per call genuinely costs too much, sharing is still fine — under \
+        one rule: a shared formatter is configured once, at creation, and never written to \
+        again. One frozen formatter per configuration, treated as read-only forever. Shared \
+        immutable state can't carry a side effect, because there's nothing left to mutate; it's \
+        shared mutable state that turns every function touching it into a suspect.
         """),
         .paragraph("""
-        And the label bug from earlier? It's now impossible to write by accident. Run the same \
-        inline refactor against the pure version and nothing changes, because the expression \
-        really does stand for its value:
-        """),
-        .code(language: .swift, source: """
-        makeShippingLabel(nextID(after: 0).id)   // "Package #1"
-        makeReceipt(nextID(after: 0).id)         // "Receipt for package #1" — still agreeing
-        """),
-        .paragraph("""
-        To get two different ids out of the pure version you have to visibly thread the counter \
-        forward — `nextID(after: counter1)` — which means diverging paperwork can't happen \
-        silently; it would have to be written on purpose, in plain sight.
-        """),
-        .paragraph("""
-        Nothing clever happened here. The information that used to travel through a hidden \
-        channel — a mutable global variable — now travels through a visible one: an argument \
-        going in, a return value coming out. That's the whole fix for effects: a function stops \
-        reaching outside itself, and instead takes the "before" as input and produces the \
-        "after" as output, leaving the caller to decide what happens to it next.
+        Either way, the principle is the same: the configuration a function depends on becomes \
+        something it owns or something that cannot change — never something it quietly edits \
+        out from under everyone else. `exportRow`'s output is once again exactly what its \
+        signature admits to: one string, and nothing else.
         """),
     ]
 )
