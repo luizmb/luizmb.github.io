@@ -73,6 +73,7 @@ func padded(_ value: Int) -> String {
 public struct Article: Sendable {
     public let title: String
     public let slug: String
+    public let author: String
     public let emphasis: Emphasis
     public let draft: Bool
     public let number: Int
@@ -83,6 +84,7 @@ public struct Article: Sendable {
     public init(
         title: String,
         slug: String,
+        author: String = "Luiz Barbosa",
         emphasis: Emphasis,
         draft: Bool = false,
         number: Int = 0,
@@ -92,6 +94,7 @@ public struct Article: Sendable {
     ) {
         self.title = title
         self.slug = slug
+        self.author = author
         self.emphasis = emphasis
         self.draft = draft
         self.number = number

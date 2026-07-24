@@ -54,7 +54,11 @@ func renderFooter(generatedOn date: Date) -> HTML {
 func articleMeta(_ article: Article) -> HTML {
     element(
         "div",
-        .text("Article #\(article.number)" + (article.published.map { " · \($0.iso)" } ?? "")),
+        .text(
+            "Article #\(article.number)"
+                + (article.published.map { " · \($0.iso)" } ?? "")
+                + " · by \(article.author)"
+        ),
         attributes: ["class": "article-meta"]
     )
 }
@@ -101,7 +105,10 @@ public func writeStylesheet(to path: String) -> Reader<World, Result<Void, Gener
 }
 
 func articleListItem(_ article: Article) -> HTML {
-    li(a(href: "/articles/\(article.slug).html", .text(article.title)))
+    li(a(
+        href: "/articles/\(article.slug).html",
+        .text("#\(article.number) - \(article.title) (by \(article.author))")
+    ))
 }
 
 public func renderHomePage(_ articles: [Article]) -> HTML {

@@ -54,7 +54,7 @@ struct RenderArticleTests {
 
         let html = renderArticle(article).runReader(world)
 
-        #expect(html.rendered.contains("<div class=\"article-meta\">Article #7 · 2026-07-24</div>"))
+        #expect(html.rendered.contains("<div class=\"article-meta\">Article #7 · 2026-07-24 · by Luiz Barbosa</div>"))
         #expect(html.rendered.contains("<span class=\"tag\">#basic</span>"))
         #expect(html.rendered.contains("<span class=\"tag\">#category_theory</span>"))
     }
@@ -66,8 +66,19 @@ struct RenderArticleTests {
 
         let html = renderArticle(article).runReader(world)
 
-        #expect(html.rendered.contains("<div class=\"article-meta\">Article #3</div>"))
+        #expect(html.rendered.contains("<div class=\"article-meta\">Article #3 · by Luiz Barbosa</div>"))
         #expect(!html.rendered.contains("article-tags"))
+    }
+
+    @Test("home page lists articles as #N - Title (by Author)")
+    func homePageListFormat() {
+        let article = Article(title: "Pure Functions", slug: "pure-functions", emphasis: .text, number: 1, blocks: [])
+
+        let html = renderHomePage([article])
+
+        #expect(html.rendered.contains(
+            "<li><a href=\"/articles/pure-functions.html\">#1 - Pure Functions (by Luiz Barbosa)</a></li>"
+        ))
     }
 
     @Test("renders a video block with an escaped caption")
