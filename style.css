@@ -153,14 +153,14 @@ p {
   margin: 0 0 1.25em;
 }
 
-ul {
+li {
+  margin-bottom: 0.75rem;
+}
+
+.article-index {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-li {
-  margin-bottom: 0.75rem;
 }
 
 img, video {
