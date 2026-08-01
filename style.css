@@ -234,6 +234,11 @@ p code {
  * ~/Library/Developer/Xcode/UserData/FontAndColorThemes/Luba.xccolortheme) rather than
  * following the page's own light/dark toggle — it's a dark editor theme, so the block
  * stays a fixed dark "editor" island regardless of page mode.
+ *
+ * These hex values (pre's background/color, every .token-* rule below) are duplicated in
+ * `SwiftHighlightTheme.swift` as the source the native article editor reads for live syntax
+ * highlighting. They aren't generated from that table — this is a plain string literal — so
+ * a color changed here must be changed there too.
  */
 pre {
   background: #1e2028;
